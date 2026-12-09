@@ -61,9 +61,15 @@ extra_css: |
               La gerarchia test-first (F1 del 14/07) NON è toccata.
             {% endcomment %}
             <p class="hero-cta-note">Le 5 domande dell'IIEF-5, strumento clinico validato, più 2 su cosa hai già fatto. Anonimo: le tue risposte restano sul tuo telefono.</p>
-            <a href="#contatto" class="btn-outline">Oppure raccontami in tre righe cosa hai già provato →</a>
-            <p class="hero-cta-note">Ti rispondo io, con due orari per una chiamata di 15 minuti che non si paga. Va bene anche un nome di fantasia.</p>
-            <p class="hero-cta-tertiary">Se prima vuoi capire il meccanismo, c'è una guida che lo spiega: <a href="#guida">te la mando per email</a>.</p>
+            {% comment %}
+              PUNTO FERMO (09/12/2026): la guida resta il secondo bottone qui in cima, e il suo
+              modulo resta subito dopo «Forse ti riconosci». Spostata in fondo dal 31/10 all'8/12,
+              le iscrizioni sono passate da 3 a 0 in 39 giorni e il modulo di contatto in cima non
+              ha portato contatti. Non spostare senza una decisione scritta di Ivan:
+              corpus, equilibrio_retrobottega/de_cartella_lavoro/strategia/GUARDRAIL.md, «Cose che funzionano».
+            {% endcomment %}
+            <a href="#guida" class="btn-outline">Oppure ricevi la guida via email →</a>
+            <p class="hero-cta-tertiary">Se invece vuoi raccontarmi in tre righe cosa hai già provato, <a href="#contatto">puoi farlo qui</a>, anche con un nome di fantasia: ti rispondo io, con due orari per una chiamata di 15 minuti che non si paga.</p>
         </div>
     </div>
 </section>
@@ -91,9 +97,12 @@ extra_css: |
     </div>
 </section>
 
-<section class="lead-magnet-de-rimando" style="padding:8px 0 32px;">
+{% comment %} PUNTO FERMO (09/12/2026): il modulo della guida sta qui, dopo il riconoscimento. Vedi il commento nel blocco dei bottoni in cima. {% endcomment %}
+<section class="lead-magnet-de" id="guida">
     <div class="container" style="max-width:640px;">
-        <p style="text-align:center; max-width:560px; margin:0 auto; font-size:0.95rem; color:#5C5650;">C'è anche una guida che spiega il meccanismo della paura che spegne l'erezione, e perché la pillola da sola spesso non basta: <a href="#guida" style="color:#6B5B4F; text-decoration:underline;">te la mando per email, il modulo è in fondo alla pagina</a>.</p>
+        <h2 style="text-align:center;">Ti ci sei riconosciuto? Allora comincia da qui.</h2>
+        <p style="text-align:center; max-width:560px; margin:0 auto 8px;">La guida «Quando la testa spegne il corpo» te la mando per email. Spiega il meccanismo della paura che spegne l'erezione: perché succede, perché la pillola da sola spesso non basta, da dove si comincia. Prima ancora che tu debba dire una parola a qualcuno.</p>
+        {% include sendfox-form-de.html %}
     </div>
 </section>
 
@@ -299,9 +308,6 @@ extra_css: |
             <a href="{{ '/autovalutazione-de/' | relative_url }}" class="btn-outline-small">Se prima vuoi mettere a fuoco a che punto è la difficoltà: il check-up (7 domande, 2 minuti, anonimo) →</a>
         </div>
 
-        <div class="guida-de-coda" id="guida" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #E8E4DF;">
-            <p style="text-align:center; max-width:520px; margin:0 auto; font-size:0.95rem; color:#5C5650;"><strong style="color:#2D2A26;">La guida «Quando la testa spegne il corpo»</strong> spiega il meccanismo della paura che spegne l'erezione, perché la pillola da sola spesso non basta e da dove si comincia, e te la mando per email.</p>
-            {% include sendfox-form-de.html %}
-        </div>
+        <p class="cta-note-small" style="margin-top: 12px; text-align:center;">Oppure <a href="#guida" style="color:#6B5B4F; text-decoration:underline;">ricevi la guida via email</a>.</p>
     </div>
 </section>
