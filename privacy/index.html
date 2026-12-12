@@ -7,7 +7,7 @@ extra_css: |
   .legal { padding: 3rem 0 4rem; }
   .legal .container { max-width: 720px; }
   .legal h1 { font-family: 'Cormorant', Georgia, serif; font-size: 2.1rem; line-height: 1.2; margin-bottom: .3em; }
-  .legal .updated { color: #A89B8C; font-size: .9rem; margin-bottom: 2.4rem; }
+  .legal .updated { color: #6F6459; font-size: .9rem; margin-bottom: 2.4rem; }
   .legal h2 { font-family: 'Cormorant', Georgia, serif; font-size: 1.5rem; margin-top: 2.4rem; margin-bottom: .6em; color: #2D2A26; }
   .legal h3 { font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; margin-top: 1.8rem; margin-bottom: .4em; color: #2D2A26; }
   .legal p, .legal li { color: #5C5650; line-height: 1.65; }
@@ -23,7 +23,7 @@ extra_css: |
     <div class="container">
 
         <h1>Privacy e trattamento dei dati</h1>
-        <p class="updated">Informativa per il sito Equilibrio, ai sensi degli artt. 13 e 14 del Regolamento UE 2016/679 (GDPR) · Ultimo aggiornamento: {% if site.ga4_id and site.ga4_id != "" %}26 agosto 2026{% else %}21 agosto 2026{% endif %}</p>
+        <p class="updated">Informativa per il sito Equilibrio, ai sensi degli artt. 13 e 14 del Regolamento UE 2016/679 (GDPR) · Ultimo aggiornamento: 12 dicembre 2026</p>
 
         <p class="lead">Chi arriva su questo sito lo fa quasi sempre per un motivo che non ha ancora raccontato a nessuno. Per questo la pagina che stai leggendo non è un adempimento: è il posto dove ti dico, in modo verificabile, cosa succede ai tuoi dati se ti iscrivi a una guida, se fai un test o se mi scrivi. Se dopo averla letta ti resta un dubbio, scrivimi e ti rispondo io.</p>
 
@@ -43,7 +43,7 @@ extra_css: |
 
         <h3>3.1 Se ti iscrivi a una guida</h3>
         <p>Raccolgo <strong>solo il tuo indirizzo email</strong>. Non chiedo nome, cognome, telefono, età, e se preferisci usare un indirizzo che non contiene il tuo nome vero fai bene: non cambia niente per me, e serve a te.</p>
-        <p>Serve per due cose, e nessuna in più: consegnarti il PDF della guida, e mandarti la sequenza di email di accompagnamento descritta sulla pagina di iscrizione. Alla fine della sequenza, circa sei settimane dopo l'ultima email, ricevi <strong>un solo check-in</strong> per sapere come va: te lo annuncio prima, dentro la sequenza stessa, così sai già che arriva, e non contiene proposte. Dopo quello non ti scrivo più.</p>
+        <p>Serve per due cose, e nessuna in più: consegnarti il PDF della guida, e mandarti la sequenza di email di accompagnamento descritta sulla pagina di iscrizione: per la guida sulla difficoltà di erezione quattro email nei dieci giorni dopo la guida, per la guida sulla pornografia sei email nelle tre settimane dopo la guida. Poi, circa sei settimane dopo l'iscrizione, ricevi <strong>un solo check-in</strong> per sapere come va: te lo annuncio prima, dentro la sequenza stessa, così sai già che arriva, e non contiene proposte. Dopo quello non ti scrivo più.</p>
         <p>L'iscrizione è a doppia conferma: finché non clicchi il link nella email di conferma non sei iscritto e non ricevi nulla. Le liste sono gestite tramite <strong>SendFox</strong> (vedi sezione 6). Il modulo usa il reCAPTCHA invisibile di Google come protezione anti-bot.</p>
 
         <h3>3.2 Se fai un test di autovalutazione</h3>
@@ -79,12 +79,12 @@ extra_css: |
         <p>Il conferimento è sempre libero. Se non ti iscrivi, se non invii il test, se non scrivi, il sito resta leggibile per intero: nessun contenuto di Equilibrio è nascosto dietro un modulo, eccetto i due PDF delle guide, che arrivano via email perché quello è il modo in cui te li consegno.</p>
 
         <h2>5. Cookie e strumenti di misurazione</h2>
-        <p>Al primo accesso trovi un banner con tre possibilità: accettare tutto, tenere solo i cookie tecnici, o scegliere per categoria. Fino a quel momento <strong>nessun cookie di analisi o di marketing viene scritto</strong>: il sito parte con tutti i consensi negati (Google Consent Mode v2 in modalità avanzata) e li aggiorna solo se sei tu a concederli. Le tue preferenze restano salvate nel tuo browser, non su un mio server.</p>
+        <p>Al primo accesso trovi un banner con due bottoni uguali, «Rifiuto» e «Accetto», e la possibilità di scegliere per categoria. Fino a quel momento <strong>gli strumenti di Google per la misura (Google Ads{% if site.ga4_id and site.ga4_id != "" %} e Google Analytics{% endif %}) non vengono nemmeno caricati</strong>: nessun cookie di analisi o di marketing, e nessuna richiesta a quei servizi. Si caricano solo se dici sì (Google Consent Mode v2 in modalità di base); se rifiuti, restano spenti. Anche con il tuo sì la personalizzazione degli annunci resta spenta: il sito non costruisce liste per mostrarti pubblicità dopo la visita. Le tue preferenze restano salvate nel tuo browser, non su un mio server.</p>
         <p>Gli strumenti in uso sono:</p>
         <ul>
             <li><strong>cookie tecnici</strong>: memoria della tua scelta sui cookie e reCAPTCHA invisibile di Google sui moduli di iscrizione, per fermare i bot. Non richiedono consenso;</li>
             <li><strong>Google Ads</strong> (identificativo <code>AW-1004214539</code>): misurazione delle conversioni delle campagne. Richiede il tuo consenso di marketing;</li>
-            <li><strong>Google Fonts</strong>: i caratteri tipografici del sito sono caricati dai server di Google, che quindi vedono il tuo indirizzo IP.</li>
+            <li><strong>caratteri tipografici</strong>: dal 12 dicembre 2026 sono serviti da questo sito, non più da Google Fonts, quindi nessuna richiesta parte verso Google per mostrarti il testo.</li>
 {% if site.ga4_id and site.ga4_id != "" %}
             <li><strong>Google Analytics 4</strong>: misura in forma aggregata quali pagine vengono lette e quali passaggi del sito funzionano. Richiede il tuo consenso di analisi. Non raccoglie il tuo indirizzo IP in forma leggibile, non costruisce profili pubblicitari e non riceve nulla di quello che rispondi ai test o mi scrivi nei moduli.</li>
 {% endif %}
@@ -95,13 +95,13 @@ extra_css: |
 {% else %}
         <p>Su questo sito <strong>non c'è Google Analytics</strong>, non ci sono pixel di Facebook o di altri social, non c'è remarketing basato sulle pagine che leggi, e non esistono liste di pubblico costruite a partire da chi visita Equilibrio. Su un sito come questo, il retargeting sarebbe un modo per far comparire il tuo problema sullo schermo di chi ti sta accanto, e questo non deve poter succedere.</p>
 {% endif %}
-        <p>Puoi cambiare idea in qualsiasi momento dal pulsante con l'ingranaggio in basso, o dal link "Gestisci preferenze cookie" in fondo a ogni pagina.</p>
+        <p>Puoi cambiare idea in qualsiasi momento dal link «Gestisci cookie», con l'ingranaggio, in fondo a ogni pagina.</p>
 
         <h2>6. Chi tratta i dati per me, e dove finiscono</h2>
         <p>Mi appoggio a questi fornitori, che agiscono come responsabili del trattamento ai sensi dell'art. 28 GDPR:</p>
         <ul>
             <li><strong>SendFox</strong> (Stati Uniti): gestione delle iscrizioni e invio delle sequenze email;</li>
-            <li><strong>Google</strong> (Google Ireland Ltd. e Google LLC): uno script Google riservato che mi recapita le richieste inviate dal modulo di contatto, Google Ads per la misurazione delle campagne, {% if site.ga4_id and site.ga4_id != "" %}Google Analytics 4 per la misura aggregata delle visite, {% endif %}reCAPTCHA, Google Fonts;</li>
+            <li><strong>Google</strong> (Google Ireland Ltd. e Google LLC): uno script Google riservato che mi recapita le richieste inviate dal modulo di contatto, Google Ads per la misurazione delle campagne, {% if site.ga4_id and site.ga4_id != "" %}Google Analytics 4 per la misura aggregata delle visite, {% endif %}reCAPTCHA;</li>
             <li><strong>GitHub Inc.</strong> (Stati Uniti): hosting delle pagine del sito;</li>
             <li><strong>Meta Platforms Ireland</strong>: solo per le conversazioni WhatsApp che sei tu ad avviare.</li>
         </ul>
@@ -116,14 +116,14 @@ extra_css: |
             <li><strong>Iscrizioni alle guide e alle sequenze email:</strong> i dati sono conservati per tutto il tempo in cui l'iscrizione resta attiva, cioè fino alla revoca del consenso tramite il link "Cancella iscrizione" presente in ogni email. In assenza di revoca, l'indirizzo è cancellato dopo <strong>24 mesi di completa inattività</strong> (nessuna apertura e nessun click). La documentazione del consenso (data, ora, indirizzo IP) è conservata per il tempo necessario a dimostrarne la validità. La conservazione dell'indirizzo non comporta l'invio di comunicazioni ulteriori rispetto a quelle descritte al punto 3.1: qualsiasi comunicazione diversa richiede un nuovo consenso esplicito.</li>
             <li><strong>Richieste di contatto e risultati dei test che mi invii:</strong> conservati per il tempo necessario a risponderti e, se non ne nasce un percorso, cancellati entro dodici mesi.</li>
             <li><strong>Dati di navigazione:</strong> secondo i tempi tecnici dei fornitori, in forma aggregata.{% if site.ga4_id and site.ga4_id != "" %} I dati di Google Analytics 4 sono conservati per il periodo più breve previsto dallo strumento, due mesi, dopodiché restano solo i totali.{% endif %}</li>
-            <li><strong>Documentazione clinica</strong>, se un percorso comincia: dieci anni dalla conclusione, come previsto dal Codice Deontologico degli Psicologi e dalla normativa fiscale. Questo trattamento è descritto nell'<a href="/informativa-assessment/">informativa dedicata</a>.</li>
+            <li><strong>Documentazione clinica</strong>, se un percorso comincia: la conservo per dieci anni dalla conclusione. Il Codice Deontologico degli Psicologi chiede di conservarla almeno cinque anni (art. 17); la normativa fiscale chiede dieci anni per la documentazione contabile, cioè le fatture. Questo trattamento è descritto nell'<a href="/informativa-assessment/">informativa dedicata</a>.</li>
         </ul>
         <div class="box">
             <p style="margin:0;">Una parola sui 24 mesi, perché il numero non è casuale. Conservo l'indirizzo per un tempo lungo non per tenerti in una lista, ma perché tra il momento in cui una persona capisce di avere un problema e il momento in cui trova il modo di parlarne possono passare mesi o anni. Un tempo breve avrebbe cancellato chi stava semplicemente prendendo il suo tempo, e <strong>prendersi tempo qui non è un difetto: è la norma</strong>.</p>
         </div>
 
         <h2>9. I tuoi diritti</h2>
-        <p>In qualunque momento puoi chiedermi di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o riceverli in un formato leggibile (artt. 15-22 GDPR), e puoi revocare il consenso che hai dato (art. 7.3). Ti basta scrivere a <a href="mailto:ivan@ivanferrero.it">ivan@ivanferrero.it</a>: rispondo io, e senza chiederti spiegazioni. Il link "Cancella iscrizione" in fondo a ogni email è già di per sé un modo immediato di esercitare il diritto di cancellazione.</p>
+        <p>In qualunque momento puoi chiedermi di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o riceverli in un formato leggibile (artt. 15-22 GDPR), e puoi revocare il consenso che hai dato (art. 7.3). Puoi anche opporti in qualunque momento all'invio delle email (art. 21). Ti basta scrivere a <a href="mailto:ivan@ivanferrero.it">ivan@ivanferrero.it</a>: rispondo io, senza chiederti spiegazioni, senza ritardo e comunque entro un mese (art. 12.3). Il link "Cancella iscrizione" in fondo a ogni email è già di per sé un modo immediato di esercitare il diritto di cancellazione.</p>
         <p>Se ritieni che io stia trattando i tuoi dati in modo non conforme, puoi rivolgerti al <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
 
         <h2>10. Modifiche a questa informativa</h2>
