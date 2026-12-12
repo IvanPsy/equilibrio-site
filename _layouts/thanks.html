@@ -2,20 +2,29 @@
 layout: default
 noindex: true  # NB: head.html legge page.noindex, non layout.noindex: il noindex va messo anche nel frontmatter di ogni pagina che usa questo layout
 ---
-
+{%- comment -%}
+  12/12/2026 (pacchetto dell'11/12, audit 05 § 6.3): stessi testi del messaggio di
+  riuscita del modulo di contatto. Che cosa succede adesso, da quale indirizzo arriva
+  la risposta, che cosa fare se non arriva, e il 112 per chi sta male adesso (prima:
+  «se hai domande urgenti puoi scrivermi direttamente», cioe' aspettare una risposta).
+  Nessuna gratuita' come richiamo. Il link WhatsApp ha data-wa-own: dopo un contatto
+  gia' consegnato, un clic qui non vale una seconda conversione.
+{%- endcomment -%}
 <section class="thank-you">
     <div class="container">
         <div class="thank-you-content">
             <div class="thank-you-icon">
                 {% include icon-check.svg %}
             </div>
-            
-            <h1>{{ page.heading | default: "Grazie per avermi contattato" }}</h1>
-            
-            <p>{{ page.message | default: "Ho ricevuto la tua richiesta. Ti rispondo io, entro 24 ore lavorative, con due possibilità di orario per la chiamata di 15 minuti." }}</p>
-            
-            <p>{{ page.sub_message | default: "Nel frattempo, se hai domande urgenti puoi scrivermi direttamente." }}</p>
-            
+
+            <h1>{{ page.heading | default: "Messaggio ricevuto" }}</h1>
+
+            <p>{{ page.message | default: "Ti rispondo io, entro 24 ore lavorative, dall'indirizzo ivan@ivanferrero.it, con due orari per una chiamata di quindici minuti in video." }}</p>
+
+            <p>Se fra 24 ore lavorative non trovi niente, guarda nella cartella spam o nella posta indesiderata, oppure scrivimi due righe <a href="https://wa.me/{{ site.whatsapp_number }}?text=Buongiorno%2C%20vorrei%20un%27informazione." target="_blank" rel="noopener" data-wa-own>su WhatsApp</a>.</p>
+
+            <p>{{ page.sub_message | default: "Se in questo momento stai male e ti serve aiuto subito, chiama il 112." }}</p>
+
             <a href="{{ page.back_url | default: '/' | relative_url }}" class="back-link">← {{ page.back_text | default: "Torna alla pagina principale" }}</a>
         </div>
     </div>
