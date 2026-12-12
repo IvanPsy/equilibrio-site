@@ -1,3 +1,95 @@
-<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ site.whatsapp_msg_generic }}" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contattami su WhatsApp">
+{%- comment -%}
+  Bottone WhatsApp fluttuante (riscritto il 12/12/2026, pacchetto dell'11/12).
+
+  PERCHE' NON SI VEDEVA. Il layout lo mostrava solo con `whatsapp_float: true`
+  nel front matter, e dal 29/07/2026 tutte le pagine del tragitto DE lo avevano
+  spento a mano («il numero e' piu' esposizione, non meno»): restava acceso
+  solo sul blog e su sette articoli sulla pornografia. Ivan il 12/12 lo vuole
+  visibile («alcuni trovano piu' immediato un messaggio WhatsApp»), ma senza
+  disperdere l'attenzione. Da qui la regola, che ora decide il layout
+  (_layouts/default.html) e non piu' le singole pagine:
+  - piccolo (44 px, la misura minima da toccare), in basso a destra;
+  - compare solo dopo che si e' scorsa la prima schermata;
+  - non compare mentre si risponde alle domande del check-up o del test, ne'
+    quando un modulo (contatto, guida) e' sullo schermo;
+  - non compare con il banner o il pannello dei cookie aperti;
+  - si nasconde se sotto di lui c'e' un bottone, un link o un campo;
+  - il testo gia' scritto non nomina ne' la difficolta' ne' il servizio:
+    resta nella chat della persona, che un'altra persona puo' vedere.
+  Il clic vale la conversione WhatsApp come prima (layout, `.whatsapp-float`).
+{%- endcomment -%}
+<a href="https://wa.me/{{ site.whatsapp_number }}?text=Buongiorno%2C%20vorrei%20un%27informazione." class="whatsapp-float" id="eqWaFloat" target="_blank" rel="noopener" aria-label="Scrivimi su WhatsApp" aria-hidden="true" tabindex="-1">
     {% include icon-whatsapp.svg %}
 </a>
+<script>
+(function () {
+  'use strict';
+  var bolla = document.getElementById('eqWaFloat');
+  if (!bolla) return;
+  /* Zone dove la bolla non deve mai comparire, se sono anche solo in parte sullo schermo. */
+  var ZONE = 'form, .contact-form-inline, .sendfox-form-wrap, .mini-question, .question-card, #miniProgressBar';
+  /* Elementi che la bolla non deve coprire. */
+  var TOCCABILI = 'a, button, input, select, textarea, label, [role="button"], .btn';
+  var attesa = false;
+
+  function sulloSchermo(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight && r.width > 0 && r.height > 0;
+  }
+
+  function copreQualcosa() {
+    var r = bolla.getBoundingClientRect();
+    var m = 10; /* margine attorno alla bolla */
+    var punti = [
+      [r.left - m, r.top - m], [r.right + m - 1, r.top - m],
+      [r.left - m, r.bottom + m - 1], [r.right + m - 1, r.bottom + m - 1],
+      [r.left + r.width / 2, r.top + r.height / 2]
+    ];
+    for (var i = 0; i < punti.length; i++) {
+      var pila = document.elementsFromPoint(Math.max(0, punti[i][0]), Math.max(0, punti[i][1]));
+      for (var j = 0; j < pila.length; j++) {
+        var el = pila[j];
+        if (el === bolla || bolla.contains(el)) continue;
+        if (el.closest && el.closest(TOCCABILI)) return true;
+      }
+    }
+    return false;
+  }
+
+  function aggiorna() {
+    attesa = false;
+    var mostra = window.scrollY > window.innerHeight * 0.9;
+    if (mostra) {
+      var banner = document.getElementById('eqCookieBanner');
+      var pannello = document.getElementById('eqCookieOverlay');
+      if ((banner && banner.classList.contains('is-open')) ||
+          (pannello && pannello.classList.contains('is-open'))) mostra = false;
+    }
+    if (mostra) {
+      var zone = document.querySelectorAll(ZONE);
+      for (var k = 0; k < zone.length; k++) {
+        if (sulloSchermo(zone[k])) { mostra = false; break; }
+      }
+    }
+    /* La bolla nascosta non conta per elementsFromPoint (pointer-events: none):
+       si misura che cosa c'e' sotto senza mostrarla. */
+    if (mostra && !bolla.classList.contains('is-visible')) mostra = !copreQualcosa();
+    else if (mostra) { bolla.style.pointerEvents = 'none'; mostra = !copreQualcosa(); bolla.style.pointerEvents = ''; }
+    bolla.classList.toggle('is-visible', mostra);
+    bolla.setAttribute('aria-hidden', mostra ? 'false' : 'true');
+    bolla.tabIndex = mostra ? 0 : -1;
+  }
+
+  function chiedi() {
+    if (attesa) return;
+    attesa = true;
+    window.requestAnimationFrame(aggiorna);
+  }
+
+  window.addEventListener('scroll', chiedi, { passive: true });
+  window.addEventListener('resize', chiedi);
+  document.addEventListener('click', function () { setTimeout(chiedi, 50); });
+  setInterval(chiedi, 1500); /* banner che si chiude, risultato del check-up che compare */
+  chiedi();
+})();
+</script>

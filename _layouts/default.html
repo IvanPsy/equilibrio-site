@@ -16,9 +16,17 @@
 {% include footer.html %}
 {% endunless %}
 
-{% if page.whatsapp_float %}
+{%- comment -%}
+  Bottone WhatsApp fluttuante. Dal 12/12/2026 lo decide il layout, non le pagine:
+  c'e' ovunque, e lo script dentro l'include lo mostra solo quando non disturba
+  (vedi la testa di _includes/whatsapp-float.html). Il valore `whatsapp_float`
+  nel front matter delle pagine non conta piu'.
+  Unica eccezione: la pagina per la partner, che «legge spesso di notte, accanto
+  a lui» (front matter del 08/09/2026): li' una bolla verde e' esposizione in piu'.
+{%- endcomment -%}
+{% unless page.url contains 'mio-marito-non-ha-erezioni' %}
 {% include whatsapp-float.html %}
-{% endif %}
+{% endunless %}
 
 {% include cookie-banner.html %}
 

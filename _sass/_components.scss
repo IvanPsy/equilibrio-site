@@ -328,26 +328,38 @@
 }
 
 .whatsapp-float {
+    // 12/12/2026: piccola (44 px), nascosta finche' lo script in
+    // _includes/whatsapp-float.html non decide che puo' comparire.
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 56px;
-    height: 56px;
+    bottom: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
     background-color: $color-wa;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,.2);
-    z-index: 9998;
+    box-shadow: 0 3px 10px rgba(0,0,0,.18);
+    z-index: 9990;
     text-decoration: none;
-    transition: transform 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 
-    &:hover { transform: scale(1.1); }
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+    }
 
     svg {
-        width: 28px;
-        height: 28px;
+        width: 22px;
+        height: 22px;
         fill: #FFFFFF;
     }
 }
