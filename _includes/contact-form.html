@@ -59,13 +59,27 @@
   3. La nota sotto il bottone non dice piu' "Niente telefonate": la risposta
      propone una chiamata di 15 minuti, e la nota lo dice.
   Campi raccolti ed endpoint invariati.
+
+  12/12/2026 (pacchetto dell'11/12, approvato da Ivan) - SOLO I TESTI INTORNO.
+  Il guardrail («form contatto», precisato il 12/12) permette di cambiare la
+  riga sopra, il messaggio di riuscita e la riga che restituisce la scelta;
+  campi, casella del consenso, endpoint, conversioni ed eventi sono identici.
+  1. Sopra il modulo: via il badge «Più privacy» e «Nessun modulo anonimo»
+     (proclama, e contraddiceva il nome di fantasia ammesso nel campo). Al suo
+     posto la formula vera della riservatezza, la stessa di tutto il sito.
+  2. Sotto il bottone: che cosa succede adesso ed entro quando, poi UNA riga
+     che restituisce la scelta, dopo l'invito e solo qui.
+  3. Messaggio di riuscita: da dove arriva la risposta, che cosa fare se non
+     arriva, 112 per chi sta male adesso (testo dell'audit 05 § 6.3). Il link
+     WhatsApp li' ha `data-wa-own`: il contatto e' gia' stato contato, un clic
+     su WhatsApp dopo non deve valere una seconda conversione.
+  4. Errore del consenso senza «devi».
 {% endcomment %}
 {% assign form_source = include.source | default: "Pagina generica" %}
 
 <div class="contact-form-inline" id="contactFormBlock">
   <div class="form-privacy-header">
-    <span class="privacy-badge">Più privacy</span>
-    <span class="form-privacy-text">La mail arriva direttamente a me, <strong>ivan@ivanferrero.it</strong>. Nessun modulo anonimo, nessun centralino.</span>
+    <span class="form-privacy-text">Sono tenuto al segreto professionale. Quello che scrivi lo leggo solo io. Ti chiedo solo i dati che servono per risponderti, e come vengono trattati è scritto nell'<a href="{{ site.privacy_url }}" target="_blank" rel="noopener">informativa</a>.</span>
   </div>
   <form id="contactFormInline" onsubmit="return submitContactForm(event)">
     <div class="form-field">
@@ -101,16 +115,19 @@
       </label>
     </div>
     <p class="form-error" id="cfError" style="display:none;">Inserisci un indirizzo email valido.</p>
-    <p class="form-error form-error-consent" id="cfErrorConsenso" style="display:none;" role="alert">Per inviare il messaggio devi spuntare anche la casella del consenso qui sopra: senza quella spunta non posso leggere quello che mi scrivi.</p>
+    <p class="form-error form-error-consent" id="cfErrorConsenso" style="display:none;" role="alert">Manca la spunta sulla casella del consenso, qui sopra: senza quella non posso leggere quello che mi scrivi.</p>
     <button type="submit" class="btn-form-submit" id="cfSubmitBtn">Scrivimi, ti rispondo entro 24 ore lavorative</button>
-    <p class="form-note">Ti rispondo io, per email, con due orari per la chiamata di 15 minuti. Niente telefonate a sorpresa, niente newsletter.</p>
+    <p class="form-note">Appena lo invii, il messaggio arriva a me. Ti rispondo io, per email, entro 24 ore lavorative, con due orari per una chiamata di 15 minuti in video.</p>
+    <p class="form-note form-note-scelta">Puoi anche solo leggere e decidere più avanti.</p>
   </form>
 </div>
 
 <div class="contact-form-success" id="contactFormSuccess" style="display:none;">
   <div class="success-icon">✓</div>
   <h3>Messaggio ricevuto</h3>
-  <p>Ti rispondo personalmente entro 24 ore lavorative, con due possibilità di orario. Controlla anche la cartella spam.</p>
+  <p>Ti rispondo io, entro 24 ore lavorative, dall'indirizzo ivan@ivanferrero.it, con due orari per una chiamata di quindici minuti in video.</p>
+  <p>Se fra 24 ore lavorative non trovi niente, guarda nella cartella spam o nella posta indesiderata, oppure scrivimi due righe <a href="https://wa.me/{{ site.whatsapp_number }}?text=Buongiorno%2C%20vorrei%20un%27informazione." target="_blank" rel="noopener" data-wa-own>su WhatsApp</a>.</p>
+  <p class="success-urgenze">Se in questo momento stai male e ti serve aiuto subito, chiama il <a href="tel:112">112</a>.</p>
 </div>
 
 {% comment %} Mostrato solo se la consegna NON e' stata confermata dal server. {% endcomment %}
