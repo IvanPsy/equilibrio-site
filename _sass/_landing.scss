@@ -10,6 +10,22 @@
 .about { background-color: $color-bg-alt; }
 .faq { background-color: $color-bg; }
 
+// Chi parla, in cima alla prima schermata (12/12/2026, Tempo 1 del pacchetto
+// dell'11/12): nome, titolo e formula d'Albo in una riga compatta, al posto
+// della vecchia riga «IVAN FERRERO, PSICOTERAPEUTA» che ripeteva il nome del menu.
+// Il collegamento porta alla scheda pubblica dell'Ordine. Contrasto: #5C5650 e
+// #6B5B4F sul fondo chiaro superano 4,5 a 1.
+.hero-chi {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #5C5650;
+    margin: 0 0 16px;
+    max-width: 600px;
+
+    strong { color: $color-text; font-weight: 600; }
+    a { color: #6B5B4F; text-decoration: underline; text-underline-offset: 2px; }
+}
+
 // DE-specific overrides
 .mechanism { background-color: $color-bg; }
 .mechanism strong { color: $color-text; }
