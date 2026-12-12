@@ -1,17 +1,29 @@
-<footer>
+{%- comment -%}
+  Piè di pagina di tutte le pagine (12/12/2026, pacchetto dell'11/12 approvato da Ivan).
+  Dentro le righe dovute (CONTROLLI «Piè di pagina e obblighi», LEGGI parte 5 e parte 2):
+  nome, titolo, Albo, partita IVA, contatto diretto, lavoro online, Codice Deontologico,
+  riferimenti per le urgenze.
+  - Codice Deontologico: la pagina «Testo vigente» del Consiglio Nazionale (psy.it),
+    verificata il 12/12/2026 (risponde, art. 17 letto lì). Se l'indirizzo cambia, si
+    aggiorna qui.
+  - Telefono Amico Italia 02 2327 2327: numero verificato il 12/12/2026 sul sito
+    dell'associazione e nel suo comunicato del 2024. Gli orari NON si scrivono: le due
+    fonti non coincidono (24 ore su 24 sul sito, 9-24 nel comunicato).
+  - Link alti almeno 44 px (si toccano col pollice), colori a contrasto almeno 4,5 a 1
+    sul fondo scuro: stili in _sass/_base.scss, sezione Footer.
+{%- endcomment -%}
+<footer class="site-footer">
     <div class="container">
-        <p>{{ site.author }}, {{ site.credentials }}</p>
-        <p>P.IVA {{ site.piva }}, {{ site.albo }}</p>
-        <p style="margin-top: 0.5em; font-size: 0.85em;">
+        <p>{{ site.author }}, {{ site.credentials }}, {{ site.albo }}. P.IVA {{ site.piva }}.</p>
+        <p>Lavoro solo online. L'iscrizione all'Albo e l'abilitazione alla psicoterapia valgono anche per le sedute a distanza. Mi attengo al <a href="https://www.psy.it/la-professione-psicologica/codice-deontologico-degli-psicologi-italiani/codice-deontologico-vigente/" target="_blank" rel="noopener">Codice Deontologico degli Psicologi Italiani</a>.</p>
+        <p>Per scrivermi direttamente: <a href="mailto:ivan@ivanferrero.it">ivan@ivanferrero.it</a></p>
+        <p class="footer-urgenze">Questo sito non è un servizio per le emergenze. Se sei in pericolo o pensi di farti del male, chiama il <a href="tel:112">112</a>. Se ti serve parlare subito con qualcuno, c'è Telefono Amico Italia, al <a href="tel:+390223272327">02 2327 2327</a>.</p>
+        <nav class="footer-links" aria-label="Collegamenti di servizio">
             <a href="{{ '/come-funziona/' | relative_url }}">Come funziona</a>
-            &nbsp;·&nbsp;
             <a href="{{ '/contatto/' | relative_url }}">Scrivimi</a>
-            &nbsp;·&nbsp;
             <a href="{{ '/disfunzione-erettile-psicologica/' | relative_url }}">Disfunzione erettile psicologica</a>
-            &nbsp;·&nbsp;
             <a href="{{ site.privacy_url }}" target="_blank" rel="noopener">Privacy</a>
-            &nbsp;·&nbsp;
             <a href="#" id="eqCookieReset">Gestisci cookie</a>
-        </p>
+        </nav>
     </div>
 </footer>
