@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Autovalutazione: il tuo profilo su quattro dimensioni"
-description: "Autovalutazione riservata: 14 domande, 6 minuti. Ottieni un profilo personalizzato su 4 dimensioni con strumenti scientifici validati. Ivan Ferrero, psicoterapeuta."
+description: "Autovalutazione riservata: 14 domande, 6 minuti. Un profilo orientativo su 4 dimensioni, con domande tratte da questionari usati nella ricerca clinica. Non è una diagnosi. Ivan Ferrero, psicoterapeuta."
 # F8 (audit 13/07): bolla WhatsApp rimossa (stessa logica di /autovalutazione-de/).
 # WhatsApp resta come alt-line nella CTA post-risultato.
 whatsapp_float: false
@@ -13,7 +13,7 @@ whatsapp_float: false
 
 <section class="intro"><div class="container">
     <h1>Autovalutazione: scopri il tuo profilo</h1>
-    <p>Non un semplice quiz, una valutazione strutturata che analizza la tua situazione su <strong>4 dimensioni</strong> con strumenti utilizzati nella pratica clinica internazionale. Ricevi un report personalizzato con i tuoi risultati incrociati.</p>
+    <p>Non un semplice quiz, una valutazione strutturata che guarda la tua situazione su <strong>4 dimensioni</strong>, con domande tratte da questionari usati nella pratica clinica internazionale. Ricevi un report orientativo con i tuoi risultati incrociati: non è una diagnosi.</p>
     <div class="intro-dimensions">
         <p><span class="dim-label">Comportamento</span> Il tuo rapporto con la pornografia</p>
         <p><span class="dim-label">Funzione sessuale</span> Come risponde il tuo corpo</p>
@@ -42,7 +42,7 @@ whatsapp_float: false
     <div class="question-card"><div class="question-number">Domanda 5 di 14</div><div class="question-text">Continui a usare la pornografia anche se ti senti in colpa.</div><div class="radio-options"><div class="radio-option" data-q="b5" data-val="0"><div class="radio-dot"></div><div class="radio-text">Mai</div></div><div class="radio-option" data-q="b5" data-val="1"><div class="radio-dot"></div><div class="radio-text">Qualche volta</div></div><div class="radio-option" data-q="b5" data-val="2"><div class="radio-dot"></div><div class="radio-text">Molto spesso</div></div></div></div>
 </div></section>
 
-<!-- SEZIONE 2: IIEF-5 -->
+<!-- SEZIONE 2: funzione erettile (5 domande tratte dall'IIEF, ultime 4 settimane; soglie della versione breve) -->
 <section class="assessment-section" style="background-color:#F7F5F2;"><div class="container">
     <div class="section-header">
         <div class="section-label">Sezione 2 di 4</div>
@@ -81,7 +81,7 @@ whatsapp_float: false
 <div class="submit-section">
     <p class="error-msg" id="errorMsg">Rispondi a tutte le 14 domande per ricevere il tuo report.</p>
     <button type="button" class="btn-submit" id="btnSubmit" onclick="calculateResults()">Genera il tuo report →</button>
-    <p class="submit-note">Le tue risposte e il punteggio restano sul tuo dispositivo: non li invio e non li salvo.</p>
+    <p class="submit-note">Le tue risposte e il punteggio si calcolano qui e restano sul tuo dispositivo: non li invio e non li salvo. Escono solo se, dopo il report, scegli tu di mandarmeli.</p>
 </div>
 
 </div>
@@ -103,9 +103,11 @@ whatsapp_float: false
     <div class="result-cta-contact" style="margin-top: 40px; padding-top: 28px; border-top: 1px solid #E8E4DF;">
         <p>Se invece preferisci una restituzione personale, scrivimi direttamente: mi racconti cosa stai vivendo, io ti dico se posso aiutarti e come. Rispondo personalmente entro 24 ore lavorative.</p>
         <div class="contact-form" id="googleFormCta">
+        <!-- 12/12/2026: prima del clic si dice che cosa succede davvero. L'indirizzo
+             del modulo Google e i suoi campi restano com'erano (li gestisce Ivan). -->
         <div class="form-privacy-header">
-            <span class="privacy-badge">Più privacy</span>
-            <span class="form-privacy-text">Ricevi i risultati commentati direttamente da me (<strong>ivan@ivanferrero.it</strong>). Nessun modulo anonimo, nessun centralino.</span>
+            <span class="privacy-badge">Da sapere</span>
+            <span class="form-privacy-text">I risultati commentati li scrivo io (<strong>ivan@ivanferrero.it</strong>), e quello che mi mandi lo leggo solo io.</span>
         </div>
         <label for="ctaEmail">La tua email</label>
         <input type="email" id="ctaEmail" placeholder="Un indirizzo dove posso scriverti" />
@@ -118,8 +120,9 @@ whatsapp_float: false
         <input type="hidden" id="ctaAiuto" value="" />
         <input type="hidden" id="ctaPerche" value="" />
         <p class="error-msg" id="ctaError" style="display:none;">Inserisci un indirizzo email per continuare.</p>
-        <button type="button" class="btn-submit" id="btnSendResults" onclick="sendToGoogleForm()">Inviami i risultati commentati via email →</button>
-        <p class="form-note">Solo email. Niente telefonate, niente spam. Rispondo entro 24 ore lavorative.</p>
+        <p class="gform-disclosure">Premendo il bottone si apre, in un'altra scheda, un <strong>modulo di Google</strong> che contiene già <strong>il tuo punteggio e le tue risposte</strong>. Stanno dentro l'indirizzo del modulo, quindi passano da Google già quando lo apri; a me arrivano solo se premi <strong>«Invia»</strong> dentro il modulo.</p>
+        <button type="button" class="btn-submit" id="btnSendResults" onclick="sendToGoogleForm()">Apri il modulo per i risultati commentati →</button>
+        <p class="form-note gform-note">Nel modulo sono obbligatori anche nome, cognome, età, situazione di coppia, se il o la partner ne è a conoscenza, se hai già cercato aiuto e che cosa ti spinge adesso. Ti rispondo io, per email, entro 24 ore lavorative. Come tratto questi dati è scritto nell'<a href="{{ '/informativa-assessment/' | relative_url }}">informativa</a>.</p>
 
         <p class="cta-alt-line" style="text-align:center; margin-top: 22px; font-size: 0.95rem; color: #5C5650;">
             Oppure se preferisci, <a href="https://wa.me/{{ site.whatsapp_number }}?text=Ciao%2C%20ho%20fatto%20il%20test%20sul%20tuo%20sito%20e%20vorrei%20capire%20meglio%20i%20miei%20risultati.%20Puoi%20aiutarmi%3F" class="btn-whatsapp" data-wa-own style="color: #6B5B4F; text-decoration: underline;" target="_blank" rel="noopener">mandami i risultati via WhatsApp →</a>

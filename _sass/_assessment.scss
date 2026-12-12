@@ -244,8 +244,22 @@
 
 .submit-note {
     font-size: 0.85rem;
-    color: $color-muted;
+    color: $color-text-soft; // 12/12/2026: era $color-muted (contrasto 2,6 a 1)
     margin-top: 12px;
+}
+
+// 12/12/2026: che cosa succede prima del clic sul modulo Google (/autovalutazione/)
+.gform-disclosure {
+    font-size: 0.92rem;
+    color: $color-text-soft;
+    line-height: 1.55;
+    margin: 16px 0 14px;
+    text-align: left;
+    strong { color: $color-text; }
+}
+.form-note.gform-note {
+    color: $color-text-soft;
+    line-height: 1.5;
 }
 
 .error-msg {
@@ -318,6 +332,8 @@
 .band-green  { color: $color-green;  background-color: rgba($color-green, 0.1); }
 .band-yellow { color: $color-yellow; background-color: rgba($color-yellow, 0.1); }
 .band-red    { color: $color-red;    background-color: rgba($color-red, 0.1); }
+// 12/12/2026: fascia neutra per la funzione erettile, senza colori d'allarme
+.band-neutral { color: #4A4540; background-color: #EFEBE6; }
 
 // --- Report ---
 
