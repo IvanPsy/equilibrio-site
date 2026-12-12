@@ -264,7 +264,7 @@
     });
     /* Modalita' di base: la libreria arriva solo adesso, dopo il si'. */
     if ((state.marketing || state.analytics) && typeof window.eqLoadGtag === 'function') {
-      window.eqLoadGtag();
+      window.eqLoadGtag(state);
     }
   }
 

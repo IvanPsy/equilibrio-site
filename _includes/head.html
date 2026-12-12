@@ -28,10 +28,10 @@
      ad analisi o marketing: subito, qui sotto, per chi l'aveva gia' fatto (resta
      misurato come prima), oppure al clic su «Accetto» nel banner
      (_includes/cookie-banner.html chiama window.eqLoadGtag).
-     Le pagine continuano a chiamare gtag('event', ...) come sempre: finche' la
-     libreria non c'e', gtag() mette la chiamata in coda in dataLayer, senza errori
-     e senza rete. Al consenso la libreria legge la coda e la invia. Con il rifiuto
-     la coda resta in pagina e muore con lei.
+     Le pagine continuano a chiamare gtag('event', ...) come sempre, senza errori
+     e senza rete: gli eventi aspettano in una sala d'attesa (window.eqCoda, vedi
+     sotto) e partono solo verso le destinazioni a cui la persona ha detto si'.
+     Con il rifiuto restano in pagina e muoiono con lei.
      REMARKETING: ad_personalization resta negato anche con «Accetto», e i segnali
      di personalizzazione sono spenti. L'informativa (/privacy/ §5) e il pannello
      dei cookie dicono che non c'e' pubblicita' che insegue: il 12/12 un test con
@@ -41,7 +41,26 @@
      rifiuta (niente «conversion modeling»). Scelta approvata da Ivan il 12/12/2026. -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  /* gtag() con una sala d'attesa per gli eventi. Un evento resta qui (non in
+     dataLayer) finche' non c'e' una destinazione a cui la persona ha detto si':
+     - un evento per Google Ads (send_to 'AW-...') aspetta il consenso «marketing»;
+     - un evento senza destinazione aspetta che ce ne sia almeno una configurata.
+     Cosi' chi sceglie solo le analisi non manda conversioni ad Ads (il 12/12 un
+     test lo mostrava: gtag caricava Ads da solo per un evento con send_to), e
+     chi accetta su una pagina che ha gia' chiamato un evento (per esempio la
+     conferma della guida) lo vede partire dopo la configurazione, non perso.
+     Con il rifiuto la sala d'attesa resta in pagina e muore con lei.
+     Tutti gli altri comandi (consent, set, js, config) vanno dritti in dataLayer. */
+  window.eqCoda = window.eqCoda || [];
+  function gtag(){
+    var a = arguments, c = window.eqGtagConf || {};
+    if (a[0] === 'event') {
+      var verso = (a[2] && a[2].send_to) ? String(a[2].send_to) : '';
+      var perAds = verso.indexOf('AW-') === 0;
+      if ((perAds && !c.ads) || (!perAds && !c.ads && !c.ga4)) { window.eqCoda.push(a); return; }
+    }
+    dataLayer.push(a);
+  }
   gtag('consent', 'default', {
     'ad_storage': 'denied',
     'ad_user_data': 'denied',
@@ -51,15 +70,42 @@
   });
   gtag('set', 'allow_ad_personalization_signals', false);
 
-  /* Carica gtag.js una volta sola. La chiama questo script (consenso gia' dato)
-     o il banner dei cookie (consenso dato adesso). */
-  window.eqLoadGtag = function () {
-    if (window.eqGtagCaricato) return;
-    window.eqGtagCaricato = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.gtag_id }}';
-    document.head.appendChild(s);
+  /* Configura e carica gtag.js, solo per le destinazioni a cui la persona ha
+     detto si': Google Ads con il consenso «marketing», GA4 con «analisi». Chi
+     sceglie solo le analisi non manda niente a Google Ads. La chiamano questo
+     head (consenso gia' dato, in fondo al primo script) e il banner dei cookie
+     (consenso dato adesso). Si puo' chiamare piu' volte: ogni pezzo parte una
+     volta sola. */
+  window.eqLoadGtag = function (stato) {
+    stato = stato || {};
+    var c = window.eqGtagConf || (window.eqGtagConf = {});
+    if (!c.base) {
+      c.base = true;
+      gtag('js', new Date());
+      /* Passa gclid/dclid nei link verso altri domini. */
+      gtag('set', 'url_passthrough', true);
+      gtag('set', 'ads_data_redaction', true);
+    }
+    if (stato.marketing && !c.ads) { c.ads = true; gtag('config', '{{ site.gtag_id }}'); }
+{%- if site.ga4_id and site.ga4_id != "" %}
+    /* GA4: stessa libreria gtag, seconda destinazione. */
+    if (stato.analytics && !c.ga4) { c.ga4 = true; gtag('config', '{{ site.ga4_id }}'); }
+{%- endif %}
+    /* Gli eventi in sala d'attesa che adesso hanno una destinazione partono;
+       gli altri (per esempio quelli per Ads con il solo consenso alle analisi)
+       restano dove sono. */
+    var eqAttesa = window.eqCoda; window.eqCoda = [];
+    for (var i = 0; i < eqAttesa.length; i++) { gtag.apply(window, eqAttesa[i]); }
+    if (!c.script && (c.ads || c.ga4)) {
+      c.script = true;
+      var s = document.createElement('script');
+      s.async = true;
+      /* La libreria si chiede con l'identificativo di una destinazione a cui
+         la persona ha detto si' (con solo «analisi», quello di GA4). */
+      var eqId = c.ads ? '{{ site.gtag_id }}' : '{{ site.ga4_id | default: site.gtag_id }}';
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + eqId;
+      document.head.appendChild(s);
+    }
   };
 
   /* Ripristino del consenso gia' espresso, il prima possibile e senza
@@ -85,7 +131,9 @@
         'ad_personalization': 'denied',
         'analytics_storage':  eqSaved.analytics ? 'granted' : 'denied'
       });
-      if (eqSaved.marketing || eqSaved.analytics) { window.eqLoadGtag(); }
+      /* gtag.js si carica in fondo a questo script, DOPO il ripristino dei
+         parametri di attribuzione qui sotto. */
+      window.eqStatoSalvato = eqSaved;
     }
   } catch (e) {}
 
@@ -126,22 +174,16 @@
       }
     } catch (e) {}
   })();
+
+  /* Consenso gia' dato in una visita precedente: si configura e si carica
+     adesso, dopo il ripristino dei parametri (vedi sopra). Chi aveva accettato
+     resta misurato come prima. */
+  if (window.eqStatoSalvato) { window.eqLoadGtag(window.eqStatoSalvato); }
 </script>
-<!-- Google tag (gtag.js): configurazione. La libreria NON si carica qui: la carica
-     window.eqLoadGtag, solo dopo il consenso (vedi in alto). Queste chiamate vanno in
-     coda e partono quando la libreria arriva. -->
+<!-- Google tag (gtag.js): la configurazione (js, config di Ads e GA4, url_passthrough)
+     sta dentro window.eqLoadGtag, nel primo script, e parte solo dopo il consenso.
+     Qui resta lo script che conserva i parametri di attribuzione. -->
 <script>
-  gtag('js', new Date());
-  gtag('config', '{{ site.gtag_id }}');
-{%- if site.ga4_id and site.ga4_id != "" %}
-  /* GA4: stessa libreria gtag, seconda destinazione. Rispetta il Consent Mode
-     dichiarato sopra, quindi misura la quota di visitatori che accetta. */
-  gtag('config', '{{ site.ga4_id }}');
-{%- endif %}
-  /* Passa gclid/dclid nei link verso altri domini (vale solo dopo il consenso,
-     perche' prima la libreria non c'e'). */
-  gtag('set', 'url_passthrough', true);
-  gtag('set', 'ads_data_redaction', true);
 
   /* ── Preserva gclid/utm tra navigazioni interne ──
      ⚠️ Questo e' il GEMELLO del blocco di ripristino che sta piu' in alto, nel
