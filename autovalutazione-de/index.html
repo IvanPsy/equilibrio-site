@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Check-up Rapido: Funzionamento Sessuale"
-description: "Sette domande, due minuti: cinque cliniche (IIEF-5, strumento validato che misura la gravità della difficoltà erettile) e due sul percorso già fatto. Anonimo, risultato immediato, nulla lascia il dispositivo."
+description: "Sette domande, due minuti: cinque sull'erezione, tratte dal questionario internazionale sulla funzione erettile e riferite alle ultime quattro settimane, e due su che cosa hai già fatto. Risultato orientativo, non una diagnosi. Le risposte restano sul tuo dispositivo."
 canonical: "https://equilibrio.ivanferrero.it/autovalutazione-de/"
 # F8 (audit 13/07): bolla WhatsApp rimossa. È la pagina dove si chiede l'email dopo il test:
 # la promessa di riservatezza ("il calcolo resta sul tuo dispositivo") e una bolla che chiede
@@ -9,7 +9,7 @@ canonical: "https://equilibrio.ivanferrero.it/autovalutazione-de/"
 whatsapp_float: false
 extra_css: |
   /* ============================
-     Mini-Assessment DE (IIEF-5)
+     Mini-Assessment DE (check-up erezione)
      ============================ */
   .mini-intro { padding: 60px 0 40px; background-color: #FDFCFA; }
   .mini-intro .container { max-width: 640px; }
@@ -45,7 +45,7 @@ extra_css: |
   .mini-submit .submit-note { font-size: 0.85rem; color: #A89B8C; margin-top: 10px; }
 
   /* Domande di qualificazione Q6/Q7 (21/08/2026, prompt-02).
-     Non sono cliniche e non entrano nel punteggio IIEF-5: servono solo a
+     Non sono cliniche e non entrano nel punteggio delle cinque domande: servono solo a
      ramificare la UI dei risultati. Restano on-device come tutto il resto. */
   .mini-qual { padding-top: 8px; }
   .mini-question .check-options { display: flex; flex-direction: column; gap: 8px; }
@@ -64,17 +64,17 @@ extra_css: |
   .mini-results .container { max-width: 640px; }
   .mini-results h1 { font-family: 'Cormorant', Georgia, serif; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 500; color: #2D2A26; margin-bottom: 24px; }
   .mini-result-card { background: #F7F5F2; padding: 24px; margin-bottom: 24px; border-left: 4px solid #A89B8C; }
-  .mini-result-card .result-label { font-size: 0.85rem; color: #A89B8C; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .mini-result-card .result-label { font-size: 0.85rem; color: #6E655C; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
   .mini-result-card .result-score { font-size: 1.8rem; font-weight: 600; color: #2D2A26; }
   .mini-result-card .result-score span { font-size: 1rem; font-weight: 400; color: #A89B8C; }
   .mini-result-card .result-band { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 500; margin-top: 8px; }
-  .band-green { background: #e8f5e9; color: #2e7d32; }
-  .band-yellow { background: #fff8e1; color: #f57f17; }
-  .band-red { background: #fce4ec; color: #c62828; }
+  /* 12/12/2026: fasce neutre, senza colori d'allarme (il metodo clinico vieta
+     di mostrare la gravità come giudizio). Stesse soglie di prima. */
+  .band-neutral { background: #EFEBE6; color: #4A4540; }
   .mini-result-text { color: #5C5650; line-height: 1.7; margin-bottom: 16px; }
   .mini-result-text p { margin-bottom: 12px; }
   .mini-result-highlight { background: #F7F5F2; border-left: 3px solid #6B5B4F; padding: 16px 20px; margin: 16px 0; font-size: 0.95rem; color: #5C5650; line-height: 1.6; }
-  .mini-result-source { font-size: 0.8rem; color: #A89B8C; margin-top: 32px; padding-top: 16px; border-top: 1px solid #E8E4DF; }
+  .mini-result-source { font-size: 0.85rem; color: #6E655C; margin-top: 32px; padding-top: 16px; border-top: 1px solid #E8E4DF; }
 
   /* CTA post-results */
   .mini-cta { display: none; padding: 48px 0 80px; background: #F7F5F2; }
@@ -111,8 +111,8 @@ extra_css: |
   <div class="container">
     <p class="hero-eyebrow">{{ site.author }}, Psicoterapeuta</p>
     <h1>Check-up rapido: come sta funzionando il tuo corpo?</h1>
-    <p>Uno strumento clinico validato (IIEF-5) usato da urologi e psicologi in tutto il mondo per valutare la funzione erettile. Ti dà un primo quadro oggettivo, e ti aiuta a capire se serve approfondire.</p>
-    <div class="intro-meta"><span>7 domande: 5 cliniche e 2 sulla tua storia</span><span>2 minuti</span><span>Risultato immediato</span></div>
+    <p>Cinque domande tratte dal questionario internazionale sulla funzione erettile, riferite alle ultime quattro settimane, e due sulla tua storia. Il risultato è orientativo: non è un punteggio validato e non è una diagnosi.</p>
+    <div class="intro-meta"><span>7 domande</span><span>2 minuti</span><span>Risultato immediato</span></div>
   </div>
 </section>
 
@@ -242,7 +242,7 @@ extra_css: |
     <h1>Il tuo risultato</h1>
     <div id="miniResultCard"></div>
     <div id="miniResultText"></div>
-    <p class="mini-result-source">Strumento utilizzato: <em>International Index of Erectile Function-5</em> (Rosen et al., 1999). Questo check-up non sostituisce una valutazione clinica.</p>
+    <p class="mini-result-source">Le cinque domande sull'erezione sono tratte dal questionario internazionale sulla funzione erettile (<em>International Index of Erectile Function</em>, Rosen et al., 1997) e sono riferite alle ultime quattro settimane; il numero si legge con le soglie della sua versione breve a cinque domande (Rosen et al., 1999). Per questo il risultato è orientativo: non è un punteggio validato, non è una diagnosi e non sostituisce una visita medica né una valutazione clinica.</p>
   </div>
 </section>
 
@@ -255,7 +255,7 @@ extra_css: |
     <p id="miniCtaPercorso" style="display:none;">Se prima di decidere qualsiasi cosa vuoi vedere com'è fatto il percorso, fasi, strumenti, durata e costi sono scritti per intero nella pagina su <a href="{{ '/come-funziona/' | relative_url }}">come funziona il percorso</a>.</p>
 
     <div id="miniCtaGuida">
-      <p id="miniCtaGuidaLead">Un punteggio ti dice <em>quanto</em>, non <em>perché</em>. La guida <em>«Quando la testa spegne il corpo»</em> è la parte che manca: ti spiega il meccanismo che c'è dietro un risultato come il tuo, perché la pillola spesso non basta, e da dove si comincia. Te la mando via email.</p>
+      <p id="miniCtaGuidaLead">Un punteggio ti dice <em>quanto</em>, non <em>perché</em>. La guida <em>«Quando la testa spegne il corpo»</em> racconta uno dei meccanismi possibili, quello in cui la preoccupazione di non andare bene finisce per spegnere l'erezione: come riconoscerlo, perché a volte il farmaco da solo non basta, e da dove si comincia. Te la mando via email.</p>
 
       {% include sendfox-form-de.html %}
     </div>
@@ -288,7 +288,7 @@ extra_css: |
   /* 21/08/2026 (prompt-02): `answers` ospita adesso anche q6 (stringa) e q7
      (array), che NON sono domande cliniche e non entrano nel punteggio.
      Per questo il conteggio non usa piu' Object.keys(answers).length ma
-     l'elenco `qs`: la barra di avanzamento resta quella delle 5 IIEF-5. */
+     l'elenco `qs`: la barra di avanzamento resta quella delle 5 domande sull'erezione. */
   function answeredIIEF() {
     return qs.filter(function(k) { return k in answers; }).length;
   }
@@ -363,7 +363,7 @@ extra_css: |
 
     var items = [answers.c1, answers.c2, answers.c3, answers.c4, answers.c5];
     var allZero = items.every(function(v) { return v === 0; });
-    /* 16/09/2026: zeri parziali = IIEF-5 non classificabile (prima finivano in fascia severa). */
+    /* 16/09/2026: zeri parziali = punteggio non classificabile (prima finivano nella fascia piu' bassa). */
     var partialZero = !allZero && items.some(function(v) { return v === 0; });
     var score = items.reduce(function(s, v) { return s + v; }, 0);
 
@@ -377,33 +377,39 @@ extra_css: |
     var esamiAPosto = (q6 === 'aposto');
     var tentativi = q7.filter(function(v) { return v !== 'niente'; }).length > 0;
 
+    /* 12/12/2026 (correzione dovuta, forma minima): i testi descrivono che cosa
+       la persona ha indicato, dicono che cosa queste risposte NON possono dire
+       (la causa: per quella servono il medico e una valutazione) e lasciano il
+       passo successivo alla sezione qui sotto. Tolte le frasi che attribuivano
+       una causa alla fascia. Fasce neutre, stesse soglie di prima. */
+    var limite = esamiAPosto
+      ? '<div class="mini-result-highlight">Che cosa queste risposte non possono dire: da dove viene la difficoltà. Dicono quanto spesso è successo, non perché. Hai indicato che gli esami sono a posto, ed è un\'informazione importante; il resto si capisce con una valutazione, guardando con calma quando la difficoltà compare e quando no.</div>'
+      : '<div class="mini-result-highlight">Che cosa queste risposte non possono dire: da dove viene la difficoltà. Dicono quanto spesso è successo, non perché, e la causa può essere fisica, psicologica o le due cose insieme. Per capirla servono una visita medica e una valutazione: sono due passi che si completano, non uno al posto dell\'altro.</div>';
+
     if (allZero) {
-      band = 'noactivity'; bandLabel = 'No attività recente'; bandClass = 'band-yellow';
-      text = '<p>Hai indicato di non aver avuto attività sessuale nelle ultime 4 settimane. Questo dato in sé non è un problema, ci possono essere molte ragioni.</p>' +
-             '<div class="mini-result-highlight">In alcuni casi, l\'evitamento dell\'intimità è un segnale importante: può essere legato ad ansia da prestazione, a esperienze passate negative, o ad altri fattori che vale la pena esplorare. Una conversazione riservata può aiutare a capire cosa sta succedendo.</div>';
+      band = 'noactivity'; bandLabel = 'Nessun rapporto nel periodo'; bandClass = 'band-neutral';
+      text = '<p>Hai indicato che nelle ultime quattro settimane non ci sono stati rapporti né tentativi. Le domande sull\'erezione misurano che cosa succede quando si prova, quindi qui non danno un numero, e non te ne mostro uno. Non è un dato negativo né rassicurante.</p>' +
+             '<div class="mini-result-highlight">Che cosa queste risposte non possono dire: perché i rapporti si sono fermati. Le ragioni possono essere molte, il desiderio, la coppia, la salute, la stanchezza, a volte la preoccupazione che la prossima volta vada male. Per capirlo serve una conversazione, non un questionario.</div>';
     } else if (partialZero) {
-      band = 'nonclassificabile'; bandLabel = 'Non classificabile'; bandClass = 'band-yellow';
+      band = 'nonclassificabile'; bandLabel = 'Non classificabile'; bandClass = 'band-neutral';
       text = '<p>Hai indicato che in parte delle ultime settimane non ci sono stati rapporti o tentativi. Il questionario misura cosa succede quando si prova: con queste risposte non produce un punteggio affidabile, e per questo non te ne mostro uno.</p>' +
-             '<div class="mini-result-highlight">Non è un dato negativo né rassicurante: è una domanda aperta. Quando i tentativi si diradano, spesso è proprio lì che lavora l\'ansia anticipatoria, ma possono esserci anche ragioni di desiderio, di coppia o mediche. Capire quale conta più di un numero.</div>';
+             '<div class="mini-result-highlight">Non è un dato negativo né rassicurante: è una domanda aperta. Quando i tentativi si diradano, le ragioni possono essere diverse, il desiderio, la coppia, la salute, a volte la preoccupazione che vada male. Queste risposte non dicono quale conta nel tuo caso: per capirlo servono il medico, per la parte fisica, e una valutazione.</div>';
     } else if (score >= 22) {
-      band = 'normale'; bandLabel = 'Nella norma'; bandClass = 'band-green';
-      text = '<p>Il tuo punteggio (' + score + '/25) indica un funzionamento erettile nella norma. Questo è un dato positivo.</p>' +
-             '<p>Se però qualcosa ti ha portato a fare questo check-up (un dubbio, un episodio, una preoccupazione), quel segnale merita attenzione. A volte il problema non è nel corpo, ma nell\'ansia che ci costruiamo intorno. Anche su questo si può lavorare.</p>';
+      band = 'normale'; bandLabel = 'Nessuna difficoltà rilevante'; bandClass = 'band-neutral';
+      text = '<p>Il tuo punteggio è ' + score + ' su 25: nelle ultime quattro settimane hai indicato che l\'erezione c\'è stata e si è mantenuta quasi sempre.</p>' +
+             '<div class="mini-result-highlight">Che cosa queste risposte non possono dire: un numero su quattro settimane non racconta un episodio isolato, un dubbio o una preoccupazione che ti porti dietro. Se qualcosa ti ha portato a fare questo check-up, quel motivo conta anche con un punteggio così, e se ne può parlare.</div>';
     } else if (score >= 17) {
-      band = 'lieve'; bandLabel = 'Difficoltà lievi'; bandClass = 'band-yellow';
-      text = '<p>Il tuo punteggio (' + score + '/25) indica difficoltà erettili di grado lieve. Qualcosa non funziona come vorresti, anche se non in modo costante.</p>' +
-             '<div class="mini-result-highlight">Le difficoltà lievi sono spesso le più frustranti (perché a volte funziona e a volte no, e non capisci perché). Le cause più comuni in questa fascia sono l\'ansia da prestazione, lo stress, e fattori relazionali. Una valutazione più approfondita può identificare con precisione cosa sta succedendo.</div>';
+      band = 'lieve'; bandLabel = 'Difficoltà lieve'; bandClass = 'band-neutral';
+      text = '<p>Il tuo punteggio è ' + score + ' su 25: nelle ultime quattro settimane hai indicato che l\'erezione c\'è stata spesso, ma non sempre come avresti voluto. In alcune occasioni è mancata o non si è mantenuta.</p>' +
+             limite;
     } else if (score >= 12) {
-      band = 'moderata'; bandLabel = 'Difficoltà moderate'; bandClass = 'band-yellow';
-      text = '<p>Il tuo punteggio (' + score + '/25) indica difficoltà erettili di grado moderato. Questo ha probabilmente un impatto concreto sulla tua vita intima.</p>' +
-             '<div class="mini-result-highlight">Le difficoltà in questa fascia hanno quasi sempre una componente psicologica significativa (ansia anticipatoria, auto-monitoraggio durante il rapporto, pensieri intrusivi). Sono meccanismi precisi, conosciuti, e descritti dalla ricerca. Su questi si lavora in modo strutturato, con una valutazione iniziale e fasi definite.</div>' +
-             (esamiAPosto ? '' : '<p>Se non hai ancora fatto un controllo urologico, è un buon primo passo per escludere componenti organiche. I due percorsi (medico e psicologico) si completano.</p>');
+      band = 'moderata'; bandLabel = 'Difficoltà lieve-moderata'; bandClass = 'band-neutral';
+      text = '<p>Il tuo punteggio è ' + score + ' su 25: nelle ultime quattro settimane hai indicato che l\'erezione è mancata o non si è mantenuta in una parte importante delle occasioni.</p>' +
+             limite;
     } else {
-      band = 'severa'; bandLabel = 'Difficoltà significative'; bandClass = 'band-red';
-      text = '<p>Il tuo punteggio (' + score + '/25) indica difficoltà erettili significative. Probabilmente questo sta avendo un impatto importante sulla tua vita intima e sulla tua autostima.</p>' +
-             (esamiAPosto
-               ? '<div class="mini-result-highlight">Con un punteggio in questa fascia è importante un approccio completo, e la parte medica l\'hai già fatta: gli esami a posto sono la premessa che permette di guardare alle componenti psicologiche (ansia da prestazione, stress cronico, dinamiche di coppia, e altri fattori che spesso vengono trascurati). Quando la componente psicologica pesa, si lavora su meccanismi descritti e documentati, non su impressioni.</div>'
-               : '<div class="mini-result-highlight">Con un punteggio in questa fascia, è importante un approccio completo: escludere componenti organiche (se non l\'hai già fatto) e indagare le componenti psicologiche (ansia da prestazione, stress cronico, dinamiche di coppia, e altri fattori che spesso vengono trascurati). Quando la componente psicologica pesa, si lavora su meccanismi descritti e documentati, non su impressioni.</div>');
+      band = 'severa'; bandLabel = 'Difficoltà moderata o più marcata'; bandClass = 'band-neutral';
+      text = '<p>Il tuo punteggio è ' + score + ' su 25: nelle ultime quattro settimane hai indicato che l\'erezione è mancata o non si è mantenuta in molte occasioni, spesso nella maggior parte.</p>' +
+             limite;
     }
 
     var scoreDisplay = (allZero || partialZero) ? '·' : score;
@@ -411,7 +417,7 @@ extra_css: |
 
     document.getElementById('miniResultCard').innerHTML =
       '<div class="mini-result-card">' +
-      '<div class="result-label">Funzione erettile (IIEF-5)</div>' +
+      '<div class="result-label">Funzione erettile · risultato orientativo</div>' +
       '<div class="result-score">' + scoreDisplay + maxDisplay + '</div>' +
       '<div class="result-band ' + bandClass + '">' + bandLabel + '</div>' +
       '</div>';
@@ -428,16 +434,16 @@ extra_css: |
        del modulo, che diventano testo del messaggio solo se la persona invia. */
     var ctaNote, contactLead;
     if (band === 'severa') {
-      ctaNote = 'Un risultato in questa fascia non è una condanna: è un punto di partenza preciso. Va guardato per intero, componenti mediche comprese, e il modo di guardarlo non è da soli.';
+      ctaNote = 'Un risultato così descrive quanto spesso la difficoltà si è presentata nelle ultime settimane, non chi sei e non il perché. Il perché si capisce parlandone: con il medico per la parte fisica e, se vuoi, con me.';
       contactLead = 'Con un punteggio in questa fascia, ha senso parlarne. Scrivimi anche solo due righe: mi racconti la tua situazione, io ti dico se posso aiutarti e come, e se serve prima un passaggio dal medico te lo dico con chiarezza. Anche con un nome di fantasia.';
     } else if (band === 'moderata') {
-      ctaNote = 'Un risultato in questa fascia non è una condanna: è un punto di partenza preciso. In questa fascia la componente psicologica pesa quasi sempre, anche quando non è l\'unica in gioco.';
+      ctaNote = 'Un risultato così descrive quanto spesso la difficoltà si è presentata, non il perché. Il perché si capisce parlandone: con il medico per la parte fisica e, se vuoi, con me.';
       contactLead = 'Con un punteggio in questa fascia, ha senso parlarne. Scrivimi anche solo due righe: mi racconti la tua situazione, io ti dico se posso aiutarti e come. Anche con un nome di fantasia.';
     } else if (band === 'lieve') {
-      ctaNote = 'Le difficoltà lievi sono spesso le più frustranti: a volte funziona e a volte no, e non capisci perché. È esattamente il terreno dove il meccanismo della paura anticipatoria lavora meglio, di nascosto.';
+      ctaNote = 'Quando a volte va e a volte no, viene naturale chiedersi perché. Questo questionario non lo può dire: per capirlo serve guardare con calma in quali momenti succede.';
       contactLead = 'Se preferisci parlarne direttamente, scrivimi: mi racconti la tua situazione, io ti dico se posso aiutarti e come. Anche solo due righe, anche con un nome di fantasia.';
     } else if (band === 'noactivity' || band === 'nonclassificabile') {
-      ctaNote = 'Il test non ha potuto misurare granché, e non è questo il punto: quello che conta è capire perché l\'intimità si è fermata, non quanto.';
+      ctaNote = 'Qui il numero non c\'è, e non è questo il punto: quello che conta è capire perché i rapporti si sono diradati, e questo un questionario non lo può dire.';
       contactLead = 'Se preferisci parlarne direttamente, scrivimi: anche solo due righe, anche con un nome di fantasia. Ti rispondo personalmente.';
     } else {
       ctaNote = 'Il numero è rassicurante. Ma se sei arrivato fin qui, qualcosa ti ha portato a cercare, e quel qualcosa merita comunque una risposta.';
