@@ -7,54 +7,61 @@ canonical: "https://equilibrio.ivanferrero.it/guida-de/"
 body_class: "page-guida-landing"
 ---
 
+{%- comment -%}
+  12/12/2026 (pacchetto dell'11/12): stessa tipografia del resto del sito (titoli
+  in Cormorant, testo in Source Sans 3; prima era il contrario e sembrava un altro
+  sito), colori a contrasto almeno 4,5 a 1, e il modulo sale subito dopo
+  l'introduzione (prima stava a circa 1.766 px da telefono). Nessun contenuto tolto:
+  «Cosa trovi dentro» e la presentazione sono scesi sotto il modulo.
+{%- endcomment -%}
 <style>
 .guida-landing-wrap {
   max-width: 720px;
   margin: 0 auto;
-  padding: 60px 24px 40px;
-  font-family: 'Cormorant', Georgia, serif;
-  font-size: 18px;
-  line-height: 1.65;
-  color: #2b2b2b;
+  padding: 48px 24px 40px;
+  font-family: 'Source Sans 3', -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #2D2A26;
 }
 .guida-landing-wrap h1 {
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 2.4rem;
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.6rem);
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 16px;
-  color: #1a1a1a;
+  color: #2D2A26;
 }
 .guida-landing-wrap h2 {
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.3;
   margin: 48px 0 16px;
-  color: #1a1a1a;
+  color: #2D2A26;
 }
+.guida-landing-wrap h2.guida-form-titolo { margin-top: 32px; margin-bottom: 0; }
 .guida-landing-wrap .subhead {
-  font-family: 'Source Sans 3', sans-serif;
   font-size: 1.1rem;
-  color: #555;
+  color: #5C5650;
   font-weight: 400;
-  margin: 0 0 32px;
-  line-height: 1.5;
+  margin: 0 0 20px;
+  line-height: 1.55;
 }
-.guida-landing-wrap p { margin: 0 0 18px; }
-.guida-landing-wrap ul { margin: 0 0 18px; padding-left: 0; list-style: none; }
+.guida-landing-wrap p { margin: 0 0 18px; color: #5C5650; }
+.guida-landing-wrap ul { margin: 0 0 18px; padding-left: 0; list-style: none; color: #5C5650; }
 .guida-landing-wrap ul li {
   position: relative; padding-left: 28px; margin-bottom: 12px;
 }
 .guida-landing-wrap ul li::before {
-  content: "→"; position: absolute; left: 0; color: #C76F32; font-family: 'Source Sans 3', sans-serif;
+  content: "→"; position: absolute; left: 0; color: #A85A26;
 }
-.guida-landing-wrap a { color: #C76F32; }
-.guida-landing-wrap a:hover { color: #a85a26; }
+.guida-landing-wrap a { color: #A85A26; }
+.guida-landing-wrap a:hover { color: #8C4A1E; }
 .guida-landing-wrap .faq-q {
-  font-family: 'Source Sans 3', sans-serif;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #2D2A26;
   margin: 24px 0 6px;
 }
 .guida-landing-wrap .footer-line {
@@ -62,18 +69,27 @@ body_class: "page-guida-landing"
   padding-top: 24px;
   border-top: 1px solid #e7dfd2;
   font-size: 0.9rem;
-  color: #888;
+  color: #6F6459;
   text-align: center;
-  font-family: 'Source Sans 3', sans-serif;
+}
+@media (max-width: 768px) {
+  .guida-landing-wrap { padding: 28px 20px 32px; }
+  .guida-landing-wrap .subhead { font-size: 1.05rem; }
 }
 </style>
 
 <div class="guida-landing-wrap">
 
   <h1>L'urologo dice che è tutto a posto. Ma il problema resta.</h1>
-  <p class="subhead">Se l'erezione non risponde e gli esami non trovano niente, spesso la causa non è nel corpo. È nella testa: nel meccanismo della paura che arriva prima del desiderio. E quel meccanismo si può capire.</p>
+  <p class="subhead">Se l'erezione non risponde e gli esami non trovano niente, spesso a pesare è il meccanismo della paura che arriva prima del desiderio. E quel meccanismo si può capire.</p>
 
   <p>Questa guida, <em>"Quando la testa spegne il corpo"</em>, ti spiega senza giri di parole cosa succede davvero quando l'ansia spegne l'erezione, perché la pillola e il "rilassati" spesso non bastano, e da dove si comincia quando si decide di affrontarlo sul serio.</p>
+
+  <h2 class="guida-form-titolo" id="ricevi">Ricevila via email</h2>
+
+  {% include sendfox-form-de.html %}
+
+  <p>Ti basta lasciare la tua email, nient'altro. Prima ti chiedo di confermarla, poi ti arriva la guida. Nei dieci giorni successivi ti scrivo quattro email, e circa sei settimane dopo una sola, per chiederti come va. Poi più niente: niente spam, niente fretta.</p>
 
   <h2>Cosa trovi dentro</h2>
   <ul>
@@ -84,11 +100,6 @@ body_class: "page-guida-landing"
   </ul>
 
   {% include trust-strip.html %}
-
-  <h2>Ricevila via email</h2>
-  <p>Ti basta lasciare la tua email, nient'altro: la guida ti arriva subito, dopo che hai confermato l'iscrizione. Nelle settimane successive ti accompagno con qualche email, senza spam e senza fretta.</p>
-
-  {% include sendfox-form-de.html %}
 
   <h2>Domande veloci</h2>
   <p class="faq-q">Ha un costo?</p>

@@ -7,47 +7,51 @@ canonical: "https://equilibrio.ivanferrero.it/guida-autovalutazione/"
 body_class: "page-guida-landing"
 ---
 
+{%- comment -%}
+  12/12/2026 (pacchetto dell'11/12): stessa tipografia del resto del sito (titoli in
+  Cormorant, testo in Source Sans 3; prima era il contrario), colori a contrasto
+  almeno 4,5 a 1, numeri veri della sequenza, via le promesse assolute di anonimato.
+{%- endcomment -%}
 <style>
 .guida-landing-wrap {
   max-width: 720px;
   margin: 0 auto;
-  padding: 60px 24px 40px;
-  font-family: 'Cormorant', Georgia, serif;
-  font-size: 18px;
-  line-height: 1.65;
-  color: #2b2b2b;
+  padding: 48px 24px 40px;
+  font-family: 'Source Sans 3', -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #2D2A26;
 }
 .guida-landing-wrap h1 {
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 2.4rem;
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.6rem);
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 16px;
-  color: #1a1a1a;
+  color: #2D2A26;
 }
 .guida-landing-wrap h2 {
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: 'Cormorant', Georgia, serif;
+  font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.3;
   margin: 56px 0 16px;
-  color: #1a1a1a;
+  color: #2D2A26;
 }
 .guida-landing-wrap .subhead {
-  font-family: 'Source Sans 3', sans-serif;
   font-size: 1.1rem;
-  color: #555;
+  color: #5C5650;
   font-weight: 400;
   margin: 0 0 32px;
   line-height: 1.5;
 }
-.guida-landing-wrap p { margin: 0 0 18px; }
-.guida-landing-wrap a { color: #C76F32; }
-.guida-landing-wrap a:hover { color: #a85a26; }
+.guida-landing-wrap p { margin: 0 0 18px; color: #5C5650; }
+.guida-landing-wrap a { color: #A85A26; }
+.guida-landing-wrap a:hover { color: #8C4A1E; }
 .guida-landing-wrap .faq-q {
-  font-family: 'Source Sans 3', sans-serif;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #2D2A26;
   margin: 24px 0 6px;
 }
 .guida-landing-wrap .footer-line {
@@ -55,21 +59,22 @@ body_class: "page-guida-landing"
   padding-top: 24px;
   border-top: 1px solid #e7dfd2;
   font-size: 0.9rem;
-  color: #888;
+  color: #6F6459;
   text-align: center;
-  font-family: 'Source Sans 3', sans-serif;
   line-height: 1.6;
 }
+.guida-landing-wrap .footer-line p { color: #6F6459; }
 .guida-landing-wrap .footer-links a {
-  color: #888;
+  color: #6F6459;
   text-decoration: underline;
-  text-decoration-color: #ccc;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin: 0 6px;
 }
 @media (max-width: 768px) {
-  .guida-landing-wrap { padding: 40px 20px 30px; font-size: 17px; }
-  .guida-landing-wrap h1 { font-size: 1.8rem; }
-  .guida-landing-wrap h2 { font-size: 1.3rem; margin-top: 44px; }
+  .guida-landing-wrap { padding: 28px 20px 30px; }
+  .guida-landing-wrap h2 { margin-top: 44px; }
   .guida-landing-wrap .subhead { font-size: 1.05rem; }
 }
 
@@ -109,8 +114,8 @@ body_class: "page-guida-landing"
 .sendfox-form input[type="text"]:focus,
 .sendfox-form input[type="email"]:focus {
   outline: none;
-  border-color: #C76F32;
-  box-shadow: 0 0 0 3px rgba(199, 111, 50, 0.18);
+  border-color: #A85A26;
+  box-shadow: 0 0 0 3px rgba(168, 90, 38, 0.18);
 }
 .sendfox-form .consent-label {
   display: flex;
@@ -127,7 +132,7 @@ body_class: "page-guida-landing"
   flex-shrink: 0;
 }
 .sendfox-form .consent-label a {
-  color: #C76F32;
+  color: #A85A26;
   text-decoration: underline;
 }
 .sendfox-form button {
@@ -137,14 +142,14 @@ body_class: "page-guida-landing"
   font-size: 1.05rem;
   font-weight: 600;
   color: #fff;
-  background: #C76F32;
+  background: #A85A26;
   border: none;
   border-radius: 6px;
   cursor: pointer;
   min-height: 48px;
   transition: background 0.15s ease;
 }
-.sendfox-form button:hover { background: #a85a26; }
+.sendfox-form button:hover { background: #8C4A1E; }
 .sendfox-form-wrap .form-reassurance {
   font-family: 'Source Sans 3', sans-serif;
   font-size: 0.85rem;
@@ -165,7 +170,7 @@ body_class: "page-guida-landing"
 
   <p>È pensata per uomini italiani che hanno provato a smettere da soli e hanno capito che la forza di volontà non bastava. Per chi cerca chiarezza, non un altro programma.</p>
 
-  <p>Te la mando via email. Niente promozioni, niente sequenze infinite. Solo la guida, qualche email di accompagnamento nelle tre settimane successive e, molto dopo, una sola email per sapere come va.</p>
+  <p>Te la mando via email. Niente promozioni, niente sequenze infinite. Solo la guida, sei email di accompagnamento nelle tre settimane successive e, circa sei settimane dopo l'iscrizione, una sola email per sapere come va. Poi più niente.</p>
 
   {% include sendfox-form.html %}
 
@@ -173,7 +178,7 @@ body_class: "page-guida-landing"
 
   <p>La guida si compone di otto sezioni e si legge in 45-60 minuti, distribuiti in più sere se preferisci. Inizia con l'apertura di Marco, un caso composito di un professionista di 42 anni che riconosce il proprio gesto per la prima volta in quindici anni. Da lì si attraversano i dati di prevalenza italiani sul tema, la differenza tra frequenza d'uso e impatto funzionale, i quattro tempi del ciclo dell'uso compulsivo, le ragioni per cui i tentativi di smettere da soli (compreso NoFap) di solito falliscono.</p>
 
-  <p>La parte centrale entra nel corpo: cosa succede a livello neurobiologico con l'esposizione prolungata a stimoli supernormali, perché il PIED, la disfunzione erettile da pornografia, è reversibile, cosa è il flatline e perché va normalizzato e non temuto.</p>
+  <p>La parte centrale entra nel corpo: cosa succede a livello neurobiologico con l'esposizione prolungata a stimoli supernormali, che cosa si sa di ciò che cambia nel PIED, la disfunzione erettile legata alla pornografia, quando si smette o si riduce, e che cosa ancora non si sa, cosa è il flatline e perché va normalizzato e non temuto.</p>
 
   <p>La parte finale anticipa il lavoro clinico, presentando le cinque domande a cui un percorso serio risponde in sequenza. Non è un piano d'azione: è un orizzonte. La guida non chiude, predispone. Si chiude con tre azioni ragionevoli che chiunque può iniziare domani, e con un capitolo-ponte breve per chi sospetta che il porno con il proprio caso non c'entri (DE psicogena non-porn, ansia da prestazione).</p>
 
@@ -197,7 +202,7 @@ body_class: "page-guida-landing"
 
   <p>Una volta confermata l'iscrizione, ricevi entro pochi secondi la guida via email. Nelle tre settimane successive ti scrivo altre sei email, una ogni due-quattro giorni. Non sono un corso, non sono pubblicità. Sono l'accompagnamento a una lettura come questa, perché di solito dopo capitano alcune cose specifiche e voglio esserci.</p>
 
-  <p>Poi la sequenza finisce, e finisce per davvero. Circa sei settimane dopo l'ultima email ti scrivo una volta sola per chiederti come stai: te lo annuncio prima, dentro la sequenza, così sai già che arriva. È una domanda, non un promemoria e non un'offerta, e se le cose vanno bene non ha bisogno di risposta. Dopo quella non ti scrivo più: nessun countdown, nessuno sconto tardivo, nessuna sequenza per riportarti dentro.</p>
+  <p>Poi la sequenza finisce, e finisce per davvero. Circa sei settimane dopo l'iscrizione ti scrivo una volta sola per chiederti come stai: te lo annuncio prima, dentro la sequenza, così sai già che arriva. È una domanda, non un promemoria e non un'offerta, e se le cose vanno bene non ha bisogno di risposta. Dopo quella non ti scrivo più: nessun countdown, nessuno sconto tardivo, nessuna sequenza per riportarti dentro.</p>
 
   <p>Cosa non riceverai: promozioni, sconti, countdown, ricatti emotivi, recensioni finte. Se per caso ricevi una di queste, scrivimi: significa che è successo qualcosa che non doveva succedere.</p>
 
@@ -212,13 +217,13 @@ body_class: "page-guida-landing"
   <p>Solo la tua email. Nient'altro: né nome, né cognome, né telefono. E se preferisci usare un indirizzo che non contiene il tuo nome vero, fai bene: non cambia niente per me, e serve a te.</p>
 
   <p class="faq-q">Come fate con i miei dati?</p>
-  <p>L'email viene usata solo per la consegna della guida, per le sei email successive e per quell'unico check-in. Non viene ceduta a nessuno, non viene usata per altro. Conservo il tuo indirizzo finché resti iscritto: se ti cancelli sparisce subito, e se non ti cancelli ma non apri più nulla lo cancello io dopo due anni. Il tempo lungo non serve a tenerti in una lista, serve perché tra il capire e il riuscire a parlarne, per molti, passa molto tempo. La <a href="/privacy/">privacy policy completa</a> è su questo sito, ed è linkata anche in fondo a ogni email.</p>
+  <p>L'email viene usata solo per la consegna della guida, per le sei email successive e per quell'unico check-in. Non la cedo e non la vendo. Per l'invio delle email uso SendFox, che la tratta per mio conto, come spiega la pagina Privacy. Conservo il tuo indirizzo finché resti iscritto: se ti cancelli sparisce subito, e se non ti cancelli ma non apri più nulla lo cancello io dopo due anni. Il tempo lungo non serve a tenerti in una lista, serve perché tra il capire e il riuscire a parlarne, per molti, passa molto tempo. La <a href="/privacy/">privacy policy completa</a> è su questo sito, ed è linkata anche in fondo a ogni email.</p>
 
   <p class="faq-q">La guida è anonima?</p>
-  <p>Sì. Nessuno saprà che l'hai scaricata oltre me. Le email che ti scrivo le ricevi solo tu nella tua casella, e le rispondi solo tu se vorrai farlo.</p>
+  <p>Ti chiedo solo l'email, e puoi usarne una che non contiene il tuo nome. Le email le ricevi solo tu, nella tua casella. A chi gestisce l'invio, SendFox, risulta che ti sei iscritto; a nessun altro.</p>
 
   <p class="faq-q">Devo prenotare qualcosa per ricevere la guida?</p>
-  <p>No. La guida non si paga, non richiede appuntamenti, non c'è un percorso commerciale che parte automaticamente. La settima email della sequenza contiene una proposta esplicita: una chiamata di quindici minuti, che non si paga. Niente follow-up commerciali.</p>
+  <p>No. La guida non si paga, non richiede appuntamenti, non c'è un percorso commerciale che parte automaticamente. La settima email della sequenza contiene una proposta esplicita: una chiamata di quindici minuti, una sola volta. Niente follow-up commerciali.</p>
 
   <p class="faq-q">E se voglio parlarne prima della settima email?</p>
   <p>Puoi scrivermi quando vuoi, rispondendo a una qualunque delle email o a ivan@ivanferrero.it: ti rispondo io, entro 24 ore lavorative, con due possibilità di orario per la chiamata di quindici minuti.</p>

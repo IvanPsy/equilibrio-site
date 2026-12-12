@@ -32,9 +32,19 @@
   Il listener sul submit è in fase di CAPTURE per girare prima di form.js.
 
   ⚠️ Non riportare `value=""`: è esattamente ciò che ha bloccato il funnel.
+
+  12/12/2026 (pacchetto dell'11/12; LEGGI parte 7 e CONTROLLI «Email»: all'iscrizione
+  si dice quante email arriveranno, ed e' vero). Cambiati SOLO i testi: la riga
+  sopra (via «ti arriva subito»: la guida arriva dopo la doppia conferma), il testo
+  accanto alla casella del consenso (quante email e quando, coi numeri veri) e la
+  riga sotto il bottone. Campi, casella, action, id, data-recaptcha e script identici.
+  Sequenza vera: DE: guida (giorno 0, dopo la conferma), poi +2, +4, +7, +10 e +45 (nurture-DE-v3.md).
+  Se la sequenza cambia in SendFox, si cambia anche questo testo.
 {% endcomment %}
 
 <style>
+/* 12/12/2026: arancio del bottone e dei link da #C76F32 (3,6 a 1 col bianco) a
+   #A85A26 (5,1 a 1): stesso colore, piu' scuro, a norma. */
 .sendfox-form-wrap { background:#faf6f1; border:1px solid #e7dfd2; border-radius:8px; padding:28px 28px 24px; margin:32px auto 16px; max-width:520px; }
 .sendfox-form-wrap .form-intro { font-family:'Source Sans 3', sans-serif; font-size:0.95rem; color:#4a4a4a; margin:0 0 18px; }
 .sendfox-form p { margin:0 0 14px; }
@@ -43,14 +53,14 @@
 .sendfox-form input[type="text"]:focus, .sendfox-form input[type="email"]:focus { outline:none; border-color:#C76F32; box-shadow:0 0 0 3px rgba(199,111,50,0.18); }
 .sendfox-form .consent-label { display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:#555; line-height:1.5; cursor:pointer; margin-bottom:0; }
 .sendfox-form .consent-label input[type="checkbox"] { margin-top:3px; flex-shrink:0; }
-.sendfox-form .consent-label a { color:#C76F32; text-decoration:underline; }
-.sendfox-form button { width:100%; padding:14px 20px; font-family:'Source Sans 3', sans-serif; font-size:1.05rem; font-weight:600; color:#fff; background:#C76F32; border:none; border-radius:6px; cursor:pointer; min-height:48px; transition:background 0.15s ease; }
-.sendfox-form button:hover { background:#a85a26; }
+.sendfox-form .consent-label a { color:#A85A26; text-decoration:underline; }
+.sendfox-form button { width:100%; padding:14px 20px; font-family:'Source Sans 3', sans-serif; font-size:1.05rem; font-weight:600; color:#fff; background:#A85A26; border:none; border-radius:6px; cursor:pointer; min-height:48px; transition:background 0.15s ease; }
+.sendfox-form button:hover { background:#8C4A1E; }
 .sendfox-form-wrap .form-reassurance { font-family:'Source Sans 3', sans-serif; font-size:0.85rem; color:#6a6a6a; margin:14px 0 0; text-align:center; }
 </style>
 
 <div class="sendfox-form-wrap">
-  <p class="form-intro">Ti serve solo la tua email. Ti arriva subito la guida, dopo che hai confermato l'iscrizione.</p>
+  <p class="form-intro">Ti serve solo la tua email. Prima ti chiedo di confermarla, poi ti arriva la guida.</p>
 
   <form method="post" action="https://sendfox.com/form/3lp080/36gk02" class="sendfox-form" id="36gk02" data-async="true" data-recaptcha="true">
     <p>
@@ -62,7 +72,7 @@
     <p>
       <label class="consent-label">
         <input type="checkbox" name="gdpr" value="1" required />
-        <span>Ho letto la <a href="{{ site.privacy_url }}" target="_blank" rel="noopener">privacy policy</a> e acconsento al trattamento dei miei dati per ricevere la guida e la sequenza di email educative collegata. Posso disiscrivermi in qualsiasi momento.</span>
+        <span>Ho letto <a href="{{ site.privacy_url }}" target="_blank" rel="noopener">come tratto i dati</a> e voglio ricevere la guida e, dopo, cinque email: quattro nei dieci giorni successivi e una sola circa sei settimane dopo, per chiedermi come va. Poi più niente. Posso cancellarmi con un clic quando voglio.</span>
       </label>
     </p>
     {% comment %} Honeypot anti-bot (campo nascosto, lasciare invariato) {% endcomment %}
@@ -74,7 +84,7 @@
     </p>
   </form>
 
-  <p class="form-reassurance">Riceverai una email per confermare l'iscrizione. Niente spam, niente promozioni. Cancellazione in un click in qualunque momento.</p>
+  <p class="form-reassurance">Niente promozioni. In fondo a ogni email c'è il link per cancellarti.</p>
 </div>
 
 {% comment %}

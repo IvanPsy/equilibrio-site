@@ -28,10 +28,18 @@
   Il listener sul submit è in fase di CAPTURE per girare prima di form.js.
 
   ⚠️ Non riportare `value=""`: è esattamente ciò che ha bloccato il funnel.
+
+  12/12/2026 (pacchetto dell'11/12; LEGGI parte 7 e CONTROLLI «Email»: all'iscrizione
+  si dice quante email arriveranno, ed e' vero). Cambiati SOLO i testi: la riga
+  sopra (via «ti arriva subito»: la guida arriva dopo la doppia conferma), il testo
+  accanto alla casella del consenso (quante email e quando, coi numeri veri) e la
+  riga sotto il bottone. Campi, casella, action, id, data-recaptcha e script identici.
+  Sequenza vera: PPU: guida (giorno 0, dopo la conferma), poi +2, +5, +9, +13, +17, +21 e +45 (marketing/lead-magnet-nurture-email/00-architettura-sequenza-email.md).
+  Se la sequenza cambia in SendFox, si cambia anche questo testo.
 {% endcomment %}
 
 <div class="sendfox-form-wrap">
-  <p class="form-intro">Ti serve solo la tua email. Ti arriva subito la guida, dopo che hai confermato l'iscrizione.</p>
+  <p class="form-intro">Ti serve solo la tua email. Prima ti chiedo di confermarla, poi ti arriva la guida.</p>
 
   <form method="post" action="https://sendfox.com/form/3lp080/3l9e90" class="sendfox-form" id="3l9e90" data-async="true" data-recaptcha="true">
     <p>
@@ -43,7 +51,7 @@
     <p>
       <label class="consent-label">
         <input type="checkbox" name="gdpr" value="1" required />
-        <span>Ho letto la <a href="{{ site.privacy_url }}" target="_blank" rel="noopener">privacy policy</a> e acconsento al trattamento dei miei dati per ricevere la guida, la sequenza di email educative collegata e una singola email di check-in nelle settimane successive. Posso disiscrivermi in qualsiasi momento.</span>
+        <span>Ho letto <a href="{{ site.privacy_url }}" target="_blank" rel="noopener">come tratto i dati</a> e voglio ricevere la guida e, dopo, sei email nelle tre settimane successive e una sola circa sei settimane dopo l'iscrizione, per chiedermi come va. Poi più niente. Posso cancellarmi con un clic quando voglio.</span>
       </label>
     </p>
     {% comment %} Honeypot anti-bot (campo nascosto, lasciare invariato) {% endcomment %}
@@ -55,7 +63,7 @@
     </p>
   </form>
 
-  <p class="form-reassurance">Riceverai una email per confermare l'iscrizione. Niente spam, niente promozioni. Cancellazione in un click in qualunque momento.</p>
+  <p class="form-reassurance">Niente promozioni. In fondo a ogni email c'è il link per cancellarti.</p>
 </div>
 
 {% comment %}
