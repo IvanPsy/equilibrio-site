@@ -41,24 +41,53 @@
     }
 }
 
+// 12/12/2026: ogni voce del menu e' alta 44 px (si tocca col pollice).
+.site-nav-links a,
+.site-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
 @media (max-width: $bp-mobile) {
     .site-nav-links { gap: 16px; }
     .site-nav-links a { font-size: 0.85rem; }
 }
 
 // 26/10/2026: con quattro voci il menu non sta su una riga da telefono.
-// Sotto i 600px il nome va sopra e le voci vanno a capo, senza scorrimento orizzontale.
+// Sotto i 600px il nome va sopra e le voci sotto.
+// 12/12/2026: le voci stanno su UNA riga (prima andavano a capo su due e il
+// menu occupava 136 px della prima schermata), stesse voci, stesso ordine.
+// Se su uno schermo molto stretto non ci stanno, la riga scorre di lato
+// invece di andare a capo.
 @media (max-width: 600px) {
+    .site-nav { padding: 6px 0 2px; }
     .site-nav .container {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
+        align-items: stretch;
+        gap: 0;
+        padding: 0 16px;
     }
+    .site-nav-brand { min-height: 40px; margin-left: 8px; align-self: flex-start; }
     .site-nav-links {
-        flex-wrap: wrap;
-        gap: 8px 18px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0 2px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -5px;
     }
-    .site-nav-links a { white-space: nowrap; }
+    .site-nav-links::-webkit-scrollbar { display: none; }
+    .site-nav-links a {
+        white-space: nowrap;
+        font-size: 0.8125rem;
+        letter-spacing: 0;
+        padding: 0 5px;
+    }
+}
+@media (max-width: 374px) {
+    .site-nav-links a { font-size: 0.75rem; }
 }
 
 // --- Buttons ---
@@ -1211,4 +1240,46 @@
         margin-bottom: 24px;
         svg { width: 32px; height: 32px; }
     }
+}
+
+
+// ═══════════════════════════════════════
+// 12/12/2026 · Leggibilita' e tocco (pacchetto dell'11/12, CONTROLLI «Tecnica»:
+// contrasto almeno 4,5 a 1, bottoni e link alti almeno 44 px)
+// ═══════════════════════════════════════
+
+// Link WhatsApp dentro il testo: il riempimento verticale allarga l'area da
+// toccare a 44 px senza spostare le righe.
+p a[href*="wa.me"],
+.dual-cta-alt-link,
+.cta-alt-link {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+// Rete di sicurezza per il contrasto. Queste note grigie (le frasi che
+// rassicurano: «le risposte restano sul tuo telefono», «ti rispondo io») hanno
+// il colore #A89B8C scritto dentro le pagine, a 2,5 a 1. Qui le porto a
+// #6F6459 (5,3 a 1). Quando le pagine useranno $color-muted o un colore a
+// norma, questo blocco si puo' togliere. Solo colore del testo, nient'altro.
+.cta-assessment-note,
+.cta-whatsapp-note,
+.cta-call-note,
+.cta-divider,
+.test-link p,
+.uscita-coda,
+.bivio-binari .bivio-title,
+.trust-strip .trust-verify,
+.mini-intro .intro-meta,
+.mini-progress .progress-text,
+.mini-question .q-number,
+.mini-question .q-optional,
+.mini-submit .submit-note,
+.mini-result-card .result-label,
+.mini-result-card .result-score span,
+.mini-result-source,
+.mini-full-link p,
+.cta-divider-line,
+.cta-note-small {
+    color: $color-muted !important;
 }

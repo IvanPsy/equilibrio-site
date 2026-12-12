@@ -8,7 +8,11 @@ $color-bg-alt:    #F7F5F2;
 $color-text:      #2D2A26;
 $color-text-soft: #5C5650;
 $color-accent:    #6B5B4F;
-$color-muted:     #A89B8C;
+// 12/12/2026: da #A89B8C (2,5 a 1 sul fondo #F7F5F2) a #6F6459 (5,3 a 1 su
+// #F7F5F2, 5,6 su #FDFCFA): era il colore delle note sotto i bottoni e delle
+// righe che rassicurano. Solo per il fondo chiaro: il piè di pagina scuro ha
+// colori suoi in _base.scss. Usato anche per qualche bordo, che diventa piu' scuro.
+$color-muted:     #6F6459;
 $color-border:    #E8E4DF;
 $color-gold:      #C8A882;
 
