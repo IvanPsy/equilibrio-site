@@ -20,7 +20,25 @@
 {% include schema-person.html %}
 {% if page.collection == "posts" %}{% include schema-articolo.html %}{% endif %}
 
-<!-- Consent Mode v2 Advanced (consente modeling conversioni anche senza consenso) -->
+<!-- Consenso e tag di Google (12/12/2026, pacchetto dell'11/12 approvato da Ivan).
+     PRIMA: modalita' «avanzata» del Consent Mode. La libreria gtag.js partiva a ogni
+     visita, prima della scelta sui cookie, e mandava a Google segnali senza cookie
+     (indirizzo IP, pagina, browser) anche a chi poi rifiutava.
+     ADESSO: modalita' «di base». gtag.js si carica SOLO se la persona ha acconsentito
+     ad analisi o marketing: subito, qui sotto, per chi l'aveva gia' fatto (resta
+     misurato come prima), oppure al clic su «Accetto» nel banner
+     (_includes/cookie-banner.html chiama window.eqLoadGtag).
+     Le pagine continuano a chiamare gtag('event', ...) come sempre: finche' la
+     libreria non c'e', gtag() mette la chiamata in coda in dataLayer, senza errori
+     e senza rete. Al consenso la libreria legge la coda e la invia. Con il rifiuto
+     la coda resta in pagina e muore con lei.
+     REMARKETING: ad_personalization resta negato anche con «Accetto», e i segnali
+     di personalizzazione sono spenti. L'informativa (/privacy/ §5) e il pannello
+     dei cookie dicono che non c'e' pubblicita' che insegue: il 12/12 un test con
+     «Accetta tutto» mostrava la chiamata pagead/1p-user-list (liste di pubblico).
+     La misura delle conversioni non ne dipende (usa ad_storage e ad_user_data).
+     Prezzo dichiarato: senza consenso Google non stima piu' le conversioni di chi
+     rifiuta (niente «conversion modeling»). Scelta approvata da Ivan il 12/12/2026. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -31,21 +49,28 @@
     'analytics_storage': 'denied',
     'wait_for_update': 500
   });
-  /* Con Advanced Consent Mode, Google riceve ping anonimi (senza cookie)
-     anche quando il consenso è negato. Questo permette il conversion modeling:
-     Google stima le conversioni totali basandosi sui dati di chi ha accettato.
-     Nessun cookie viene scritto senza consenso — è GDPR-compliant.
-     Ref: https://support.google.com/google-ads/answer/10000067 */
+  gtag('set', 'allow_ad_personalization_signals', false);
+
+  /* Carica gtag.js una volta sola. La chiama questo script (consenso gia' dato)
+     o il banner dei cookie (consenso dato adesso). */
+  window.eqLoadGtag = function () {
+    if (window.eqGtagCaricato) return;
+    window.eqGtagCaricato = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.gtag_id }}';
+    document.head.appendChild(s);
+  };
+
   /* Ripristino del consenso gia' espresso, il prima possibile e senza
      aspettare il banner che sta in fondo al body.
      ATTENZIONE: la chiave DEVE restare allineata a _includes/cookie-banner.html
      (STORAGE_KEY = 'eq_cookie_consent_v2', VERSION = '2.0.0'). Fino al
      19/08/2026 qui si leggeva 'cookie_consent', cioe' la chiave v1 che il
      banner migra e poi CANCELLA: questo ramo non poteva mai essere vero.
-     Non faceva danno solo perche' il banner riapplica lo stato per conto suo,
-     ma se un giorno quell'include si sposta o sparisce, il consenso torna
-     negato per sempre e tutte le conversioni passano in cookieless, senza
-     che nessun errore lo segnali. */
+     Dal 12/12/2026 questo ramo decide anche se caricare gtag.js: se un giorno
+     la chiave cambia senza allinearla qui, chi ha accettato smette di essere
+     misurato finche' non sceglie di nuovo, senza che nessun errore lo segnali. */
   try {
     var eqRaw = localStorage.getItem('eq_cookie_consent_v2');
     var eqSaved = eqRaw ? JSON.parse(eqRaw) : null;
@@ -57,9 +82,10 @@
       gtag('consent', 'update', {
         'ad_storage':         eqSaved.marketing ? 'granted' : 'denied',
         'ad_user_data':       eqSaved.marketing ? 'granted' : 'denied',
-        'ad_personalization': eqSaved.marketing ? 'granted' : 'denied',
+        'ad_personalization': 'denied',
         'analytics_storage':  eqSaved.analytics ? 'granted' : 'denied'
       });
+      if (eqSaved.marketing || eqSaved.analytics) { window.eqLoadGtag(); }
     }
   } catch (e) {}
 
@@ -101,8 +127,9 @@
     } catch (e) {}
   })();
 </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gtag_id }}"></script>
+<!-- Google tag (gtag.js): configurazione. La libreria NON si carica qui: la carica
+     window.eqLoadGtag, solo dopo il consenso (vedi in alto). Queste chiamate vanno in
+     coda e partono quando la libreria arriva. -->
 <script>
   gtag('js', new Date());
   gtag('config', '{{ site.gtag_id }}');
@@ -111,7 +138,8 @@
      dichiarato sopra, quindi misura la quota di visitatori che accetta. */
   gtag('config', '{{ site.ga4_id }}');
 {%- endif %}
-  /* Advanced Consent Mode: passa gclid/dclid via URL per attribution senza cookie */
+  /* Passa gclid/dclid nei link verso altri domini (vale solo dopo il consenso,
+     perche' prima la libreria non c'e'). */
   gtag('set', 'url_passthrough', true);
   gtag('set', 'ads_data_redaction', true);
 
@@ -164,7 +192,7 @@
   })();
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+{%- comment -%} 12/12/2026: caratteri serviti dal sito (assets/fonts/, dichiarati in assets/css/main.scss), non piu' da Google Fonts. {%- endcomment %}
+<link rel="preload" href="{{ '/assets/fonts/source-sans-3-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/cormorant-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

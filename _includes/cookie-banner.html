@@ -2,20 +2,28 @@
   ═══════════════════════════════════════════════════════════
   Cookie Banner — Equilibrio
   ═══════════════════════════════════════════════════════════
-  GDPR-compliant + Google Consent Mode v2 (Advanced).
+  Google Consent Mode v2 in modalita' «di base» dal 12/12/2026: gtag.js si
+  carica solo dopo «Accetto» (o dopo una scelta per categoria con almeno una
+  voce accesa). Vedi il commento in testa a _includes/head.html.
 
-  Tre azioni esplicite:
-    • Accetta tutto       — granted su ad_* e analytics_*
-    • Solo necessari      — denied (default)
-    • Personalizza        — modal con toggle per categoria
+  Azioni:
+    • Accetto              (accept-all)  granted su ad_storage, ad_user_data, analytics
+    • Rifiuto              (reject-all)  tutto negato, gtag.js non si carica
+    • Scegli per categoria (customize)   pannello con interruttori
+  12/12/2026 (CONTROLLI «Tecnica», LEGGI parte 11: rifiutare e' facile quanto
+  accettare): «Accetto» e «Rifiuto» sono due bottoni identici, affiancati,
+  alti 48 px; il banner da telefono e' basso (circa un quarto dello schermo,
+  prima quasi meta': 377 px su 844) e non copre il bottone principale.
+  ad_personalization resta sempre negato: niente liste per il remarketing,
+  come dice l'informativa.
 
   Persistenza in localStorage (chiave: eq_cookie_consent_v2)
-  Stato iniziale (default deny) impostato in _includes/head.html
-  prima del caricamento di gtag.js.
+  Stato iniziale (default deny) impostato in _includes/head.html.
 
-  Trigger di revoca: link "Gestisci preferenze" nel footer
-  (id="eqCookieReset") oppure programmaticamente:
-    window.eqConsent.open()
+  Revoca: link «⚙ Gestisci cookie» nel piè di pagina (id="eqCookieReset"),
+  alto 44 px. Dal 12/12/2026 l'ingranaggio fluttuante si mostra solo sulle
+  pagine senza piè di pagina: in basso a sinistra copriva testo, campi e link
+  (audit da telefono dell'11/12). Oppure: window.eqConsent.open()
   ═══════════════════════════════════════════════════════════
 {%- endcomment -%}
 
@@ -30,7 +38,7 @@
     background: #FDFCFA;
     border: 1px solid #E8E4DF;
     border-radius: 8px;
-    padding: 1.4rem 1.5rem;
+    padding: 1rem 1.2rem 0.6rem;
     color: #2D2A26;
     box-shadow: 0 12px 40px rgba(45, 42, 38, 0.18), 0 2px 8px rgba(45, 42, 38, 0.08);
     z-index: 9998;
@@ -45,8 +53,8 @@
     margin: 0 0 0.5rem; color: #2D2A26;
   }
   .eq-cb-banner p {
-    font-size: 0.95rem; line-height: 1.6; color: #5C5650;
-    margin: 0 0 1.1rem;
+    font-size: 0.9rem; line-height: 1.5; color: #4A4540;
+    margin: 0 0 0.8rem;
   }
   .eq-cb-banner a, .eq-cb-modal a {
     color: #6B5B4F; text-decoration: underline;
@@ -56,19 +64,29 @@
   .eq-cb-banner a:hover, .eq-cb-modal a:hover { text-decoration-color: #6B5B4F; }
 
   /* ─── Buttons ─── */
+  /* «Accetto» e «Rifiuto» hanno la stessa classe .eq-cb-btn-pari: stesso colore,
+     stessa misura. Non dare a uno dei due uno stile diverso dall'altro. */
   .eq-cb-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .eq-cb-btn {
-    font-family: inherit; font-size: 0.92rem; font-weight: 500;
-    padding: 0.7rem 1.2rem; border-radius: 6px;
+    font-family: inherit; font-size: 0.95rem; font-weight: 600;
+    padding: 0.7rem 1.2rem; border-radius: 6px; min-height: 48px;
     border: 1px solid transparent; cursor: pointer;
     transition: all 0.18s ease; line-height: 1.2;
   }
+  .eq-cb-btn-pari { flex: 1 1 0; background: #FDFCFA; color: #2D2A26; border: 2px solid #2D2A26; }
+  .eq-cb-btn-pari:hover { background: #2D2A26; color: #FDFCFA; }
   .eq-cb-btn-primary { background: #2D2A26; color: #FDFCFA; border-color: #2D2A26; }
   .eq-cb-btn-primary:hover { background: #1f1d1a; border-color: #1f1d1a; }
-  .eq-cb-btn-secondary { background: transparent; color: #2D2A26; border-color: #E8E4DF; }
-  .eq-cb-btn-secondary:hover { background: #F7F5F2; border-color: #A89B8C; }
-  .eq-cb-btn-text { background: transparent; color: #5C5650; border-color: transparent; padding: 0.7rem 0.6rem; }
-  .eq-cb-btn-text:hover { color: #2D2A26; text-decoration: underline; }
+  .eq-cb-btn-secondary { background: transparent; color: #2D2A26; border-color: #6F6459; }
+  .eq-cb-btn-secondary:hover { background: #F7F5F2; }
+  .eq-cb-more { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.2rem; }
+  .eq-cb-more a, .eq-cb-more .eq-cb-link {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: inherit; font-size: 0.88rem; color: #4A4540;
+    background: none; border: 0; padding: 0 0.2rem; cursor: pointer;
+    text-decoration: underline; text-decoration-color: rgba(74, 69, 64, 0.45); text-underline-offset: 3px;
+  }
+  .eq-cb-more .eq-cb-link:hover { color: #2D2A26; }
 
   /* ─── Modal ─── */
   .eq-cb-overlay {
@@ -128,11 +146,13 @@
   .eq-cb-toggle.is-locked { opacity: 0.55; cursor: not-allowed; background: #C8A882; }
 
   .eq-cb-modal-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+  .eq-cb-modal-actions .eq-cb-btn { min-width: 9rem; }
 
   /* ─── FAB (floating, post-scelta) ─── */
+  /* Solo sulle pagine senza piè di pagina (dove c'e' «Gestisci cookie»). */
   .eq-cb-fab {
-    position: fixed; left: 1rem; bottom: 1rem;
-    width: 38px; height: 38px; border-radius: 50%;
+    position: fixed; left: 0.75rem; bottom: 0.75rem;
+    width: 44px; height: 44px; border-radius: 50%;
     background: #FDFCFA; border: 1px solid #E8E4DF;
     color: #6B5B4F; font-size: 1rem; cursor: pointer;
     z-index: 9997; display: none;
@@ -145,26 +165,25 @@
 
   /* ─── Mobile ─── */
   @media (max-width: 560px) {
-    .eq-cb-banner { padding: 1.1rem 1.2rem; }
-    .eq-cb-actions { flex-direction: column; }
-    .eq-cb-actions .eq-cb-btn { width: 100%; }
+    .eq-cb-banner { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; padding: 0.85rem 1rem 0.4rem; }
+    .eq-cb-banner p { font-size: 0.86rem; }
     .eq-cb-modal { padding: 1.4rem; }
+    .eq-cb-modal-actions .eq-cb-btn { flex: 1 1 0; min-width: 0; }
   }
 </style>
 
 <!-- Banner -->
-<div id="eqCookieBanner" class="eq-cb-banner" role="dialog" aria-live="polite" aria-label="Banner consenso cookie">
-  <h2>Cookie e tracciamento</h2>
+<div id="eqCookieBanner" class="eq-cb-banner" role="dialog" aria-live="polite" aria-label="Scelta sui cookie">
   <p>
-    Uso cookie tecnici (sempre attivi) e, con il tuo consenso, cookie di analisi e marketing
-    per misurare l'efficacia delle campagne pubblicitarie e migliorare il servizio.
-    Puoi accettare tutto, rifiutare tutto o scegliere per categoria.
-    Dettagli nella <a href="{{ site.privacy_url }}" target="_blank" rel="noopener">privacy policy</a>.
+    Uso sempre i cookie tecnici. Se dici sì, uso anche cookie di misura, per capire quali pagine servono, e quelli di Google Ads, per sapere quali annunci portano qui. Se dici no, il sito funziona uguale.
   </p>
   <div class="eq-cb-actions">
-    <button type="button" class="eq-cb-btn eq-cb-btn-primary" data-eq-action="accept-all">Accetta tutto</button>
-    <button type="button" class="eq-cb-btn eq-cb-btn-secondary" data-eq-action="reject-all">Solo necessari</button>
-    <button type="button" class="eq-cb-btn eq-cb-btn-text" data-eq-action="customize">Personalizza</button>
+    <button type="button" class="eq-cb-btn eq-cb-btn-pari" data-eq-action="reject-all">Rifiuto</button>
+    <button type="button" class="eq-cb-btn eq-cb-btn-pari" data-eq-action="accept-all">Accetto</button>
+  </div>
+  <div class="eq-cb-more">
+    <button type="button" class="eq-cb-link" data-eq-action="customize">Scegli per categoria</button>
+    <a href="{{ site.privacy_url }}" target="_blank" rel="noopener">Come tratto i dati</a>
   </div>
 </div>
 
@@ -172,7 +191,7 @@
 <div id="eqCookieOverlay" class="eq-cb-overlay" role="dialog" aria-modal="true" aria-label="Preferenze cookie">
   <div class="eq-cb-modal">
     <h2>Preferenze cookie</h2>
-    <p>Scegli per categoria. Le tue scelte si applicano a questo sito e sono revocabili in qualsiasi momento dal link "Gestisci preferenze cookie" in fondo alla pagina.</p>
+    <p>Scegli per categoria. Le scelte valgono per questo sito e puoi cambiarle quando vuoi dal link «Gestisci cookie» in fondo a ogni pagina.</p>
 
     <div class="eq-cb-cat">
       <span class="eq-cb-cat-name">Necessari</span>
@@ -183,23 +202,23 @@
     <div class="eq-cb-cat">
       <span class="eq-cb-cat-name">Analitici</span>
       <div class="eq-cb-toggle" data-eq-cat="analytics" role="switch" aria-checked="false" tabindex="0"></div>
-      <p class="eq-cb-cat-desc">Aiutano a capire quali contenuti funzionano e quali no, in forma aggregata e pseudonima. Senza consenso, Google riceve solo segnali anonimi (Consent Mode v2).</p>
+      <p class="eq-cb-cat-desc">Google Analytics: aiuta a capire quali pagine servono e quali no, in forma aggregata. Senza il tuo sì non si carica.</p>
     </div>
 
     <div class="eq-cb-cat">
       <span class="eq-cb-cat-name">Marketing</span>
       <div class="eq-cb-toggle" data-eq-cat="marketing" role="switch" aria-checked="false" tabindex="0"></div>
-      <p class="eq-cb-cat-desc">Google Ads, misurazione delle conversioni dalle campagne pubblicitarie e remarketing. Senza consenso, le conversioni sono stimate in forma aggregata via conversion modeling.</p>
+      <p class="eq-cb-cat-desc">Google Ads, per misurare le conversioni delle campagne. Non uso pubblicità che insegue chi ha visitato il sito. Senza il tuo sì non si carica.</p>
     </div>
 
     <div class="eq-cb-modal-actions">
-      <button type="button" class="eq-cb-btn eq-cb-btn-secondary" data-eq-action="reject-all">Solo necessari</button>
-      <button type="button" class="eq-cb-btn eq-cb-btn-primary" data-eq-action="save-custom">Salva scelte</button>
+      <button type="button" class="eq-cb-btn eq-cb-btn-pari" data-eq-action="reject-all">Rifiuto tutto</button>
+      <button type="button" class="eq-cb-btn eq-cb-btn-pari" data-eq-action="save-custom">Salva le scelte</button>
     </div>
   </div>
 </div>
 
-<!-- FAB visibile dopo la prima scelta -->
+<!-- Ingranaggio: solo sulle pagine senza piè di pagina, dopo la prima scelta -->
 <button type="button" id="eqCookieFab" class="eq-cb-fab" aria-label="Gestisci preferenze cookie" title="Gestisci preferenze cookie">&#9881;</button>
 
 <script>
@@ -240,9 +259,13 @@
     gtag('consent', 'update', {
       'ad_storage':         state.marketing ? 'granted' : 'denied',
       'ad_user_data':       state.marketing ? 'granted' : 'denied',
-      'ad_personalization': state.marketing ? 'granted' : 'denied',
+      'ad_personalization': 'denied',   /* niente remarketing: vedi head.html */
       'analytics_storage':  state.analytics ? 'granted' : 'denied'
     });
+    /* Modalita' di base: la libreria arriva solo adesso, dopo il si'. */
+    if ((state.marketing || state.analytics) && typeof window.eqLoadGtag === 'function') {
+      window.eqLoadGtag();
+    }
   }
 
   function saveConsent(state) {
@@ -277,7 +300,9 @@
     overlay.classList.add('is-open');
   }
   function closeModal() { overlay.classList.remove('is-open'); }
-  function showFab() { fab.classList.add('is-visible'); }
+  /* Con il piè di pagina la revoca sta li' («Gestisci cookie», 44 px): niente
+     ingranaggio fluttuante sopra il contenuto. */
+  function showFab() { if (!document.getElementById('eqCookieReset')) fab.classList.add('is-visible'); }
 
   function commit(state) {
     saveConsent(state);
@@ -326,7 +351,8 @@
 
   // Trigger esterno dal footer
   document.addEventListener('click', function(e) {
-    if (e.target && e.target.id === 'eqCookieReset') {
+    /* closest: il link contiene l'icona in uno <span>, e il clic puo' cadere li'. */
+    if (e.target && e.target.closest && e.target.closest('#eqCookieReset')) {
       e.preventDefault();
       openModal();
     }
